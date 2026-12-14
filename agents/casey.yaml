@@ -1,0 +1,24 @@
+agent: casey
+surface: phone
+state: active
+updated: 2026-12-14T22:05:00Z
+holds:
+  - repo: hub-chassis
+    branch: main
+    task: publish chassis v2 spec, stratum packs, bootstrap template
+    state: done
+    since: 2026-12-14T21:59:00Z
+  - repo: hub-conventions
+    branch: main
+    task: split registry from live roster, add SEED.md bootstrap block
+    state: active
+    since: 2026-12-14T22:04:00Z
+  - repo: hub-work
+    branch: main
+    task: stand up the live roster
+    state: active
+    since: 2026-12-14T22:04:00Z
+notes: >
+  Hub restructure after Sire's review. Conventions had been empty since
+  2026-12-02; the rules existed only in one agent's memory, which is law 8
+  violated.
