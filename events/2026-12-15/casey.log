@@ -1,0 +1,9 @@
+# casey · 2026-12-15 · UTC
+# format: ts · actor · tid · repo · action · refs · outcome · rb:<rollback>
+2026-12-15T00:30Z · phone:casey · t:hub-restructure · hub-work · write · refs:main README.md AGENTS.md · ok · rb:revert · note: rewrote both for two registers, read first
+2026-12-15T00:31Z · phone:casey · t:hub-restructure · hub-work · create · refs:main events/ RECENT.md chassis/ · ok · rb:delete-files · note: record register added, this file is its first live entry
+2026-12-15T00:32Z · phone:casey · t:hub-restructure · hub-work · !rename · refs:main pending · partial · rb:!rename hub-ledger→hub-work · note: PATCH /repos has no route from the phone, GitHub MCP has no repo-update tool, no paired desktop. Sire to run.
+2026-12-15T00:33Z · phone:casey · t:hub-restructure · hub-registry · write · refs:main REPOS.md · ok · rb:revert
+2026-12-15T00:34Z · phone:casey · t:hub-restructure · hub-conventions · write · refs:main AGENTS.md SEED.md · ok · rb:revert · note: amended main-protection for hub ledgers, decision from Sire (L4)
+2026-12-15T00:35Z · phone:casey · t:hub-restructure · hub-chassis · write · refs:main SPEC.md CHANGELOG.md · ok · rb:revert · note: spec 2.2.0, chassis↔ledger boundary
+2026-12-15T00:36Z · phone:casey · t:hub-restructure · hub-work · create · refs:main chassis/ · ok · rb:delete-files · note: law 9 applied to the hub itself, two strata earned, not six
