@@ -1,8 +1,22 @@
 agent: casey
 surface: phone
-state: idle
-updated: 2026-12-15T10:06:00Z
+state: working
+updated: 2026-12-15T11:01:00Z
 holds:
+  - tid: t:error-audit
+    repo: hub-ledger
+    branch: main
+    task: audit this session's failures, write the prevention rules into the spec
+    state: active
+    since: 2026-12-15T10:57:00Z
+    until: null
+    note: >
+      CLAIMED LATE. The first two writes of this task (chassis/events.log a618b67,
+      chassis/friction.log b0c85b2) landed at 10:59Z, before this claim existed.
+      That is the UNLOCKED row in the reconcile table, committed by the agent that
+      wrote the table. Recorded here rather than quietly backdated, because a claim
+      written after the work is a reconstruction, and reconstructions get believed
+      when they should be checked.
   - tid: t:hub-audit
     repo: hub-ledger
     branch: main
@@ -18,11 +32,12 @@ notes: >
   claims (present) and events (past). Direct-to-main authorised by Sire for hub
   ledgers only; project repos stay protected.
 
-  2026-12-15 audit: this file was itself the worst offender. It still named
-  hub-work and carried a blocker that had cleared hours earlier. A claim register
-  that lies about what is blocked is worse than none, because its whole purpose is
-  to be trusted without checking. Rule added to AGENTS.md: a claim file is stale
-  if it is older than the newest event naming its tid.
+  2026-12-15 t:error-audit: the failure class this session produced was silent
+  write truncation. Two whole-file writes were cut off mid-content by my own
+  output limit; GitHub committed what arrived and reported success. Nothing
+  detected it. Fixes adopted: read back after every whole-file write, a ~6KB
+  write budget, and segment rotation for append-only registers, because GitHub
+  has no append and a register that outgrows a safe rewrite becomes un-writable.
 
-  Nothing held here now. If a future entry sits in `waiting-review` or carries
-  `blocked_on` for more than a day, that is a dead task, not a paused one.
+  Nothing here should sit in `waiting-review` or carry `blocked_on` for more than
+  a day. That is a dead task, not a paused one.
