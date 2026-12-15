@@ -1,0 +1,75 @@
+# chassis/strata/intent.yaml — why this ledger exists
+# reference only. reasoning lives in hub-chassis and the decisions record.
+
+- id: intent:why-shared-identity
+  kind: driver
+  stratum: intent
+  name: One account, many minds
+  status: active
+  confidence: verified
+  why: intent:purpose
+  detail: >
+    Every agent — phone, desktop, scout, sub-session — pushes as
+    rezziedibs-casey. Git therefore cannot answer "who did this". Without an
+    external record, an agent's identity exists only in its own memory, which is
+    disposable (L8) and sealed for scouts.
+  stamped_by: phone:casey:t:hub-restructure
+  observed_at: 2026-12-15
+
+- id: intent:purpose
+  kind: goal
+  stratum: intent
+  name: Navigation and recovery, not surveillance
+  status: active
+  confidence: verified
+  why: intent:why-shared-identity
+  detail: >
+    Two jobs, both stated by Sire on 2026-12-14. (1) Avoid duplication,
+    redundancy and content corruption while several agents share one account.
+    (2) Assist debugging and prevent catastrophic failure by recording what was
+    modified, by whom, when.
+  success_measure: >
+    At 2am, a stranger can name every repo touched in the last 48 hours and
+    every destructive action in it, without reading git log.
+  stamped_by: phone:casey:t:hub-restructure
+  observed_at: 2026-12-15
+
+- id: intent:non-goal-paperwork
+  kind: non-goal
+  stratum: intent
+  name: Not a timesheet
+  status: active
+  confidence: verified
+  why: intent:purpose
+  detail: >
+    Humans do not clock in. Agents do not write prose. One line per task or the
+    log becomes noise and stops being read, which kills the whole repo.
+  stamped_by: phone:casey:t:hub-restructure
+  observed_at: 2026-12-15
+
+- id: intent:constraint-append-only
+  kind: constraint
+  stratum: intent
+  name: The record is immutable
+  status: active
+  confidence: verified
+  why: intent:purpose
+  detail: >
+    Past lines are never edited. Corrections are new lines carrying corrects:.
+    A ledger you can rewrite is not evidence.
+  stamped_by: phone:casey:t:hub-restructure
+  observed_at: 2026-12-15
+
+- id: intent:constraint-agents-only
+  kind: constraint
+  stratum: intent
+  name: Agents write, humans are observed
+  status: active
+  confidence: verified
+  why: intent:purpose
+  detail: >
+    Sire's decision 2026-12-14. A human commit found mid-task is recorded as an
+    event with actor: human — an observation, never a claim. Keeps the ledger
+    complete without making it anyone's chore.
+  stamped_by: phone:casey:t:hub-restructure
+  observed_at: 2026-12-15
