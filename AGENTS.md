@@ -1,7 +1,7 @@
 # AGENTS.md — how to use the ledger
 
 Read this before writing here. Reference only; the reasoning lives in
-`hub-chassis/SPEC.md`.
+`hub-chassis/SPEC.md` §9.1.
 
 ## The loop
 
@@ -11,10 +11,17 @@ Read this before writing here. Reference only; the reasoning lives in
    `agents/<your-name>.yaml` with a `tid` for the task. Before, not after. This is
    the lock; it is what stops two agents building the same thing.
 2. **Work.** Branch, commit, push as usual.
-3. **Event when the task is done.** Append one line to
+3. **Event after the work lands.** Append one line to
    `events/<UTC-date>/<agent>.log`. One line per **task**, not per commit.
 4. **Release.** Set that hold `state: done`, leave it visible 24h, then drop it
    from `holds`. Never delete the file.
+
+**Never write an event before its action has run.** A pre-written line is a
+prediction wearing the format of a record. If the action then fails and the line
+stands, the ledger has invented history — and history is the one thing here that
+gets trusted without checking. This rule was earned on 2026-12-15 when the agent
+that wrote it committed exactly that error; see
+`events/2026-12-15/casey.log`, last line, self-reported.
 
 ## The event line
 
@@ -24,9 +31,9 @@ Example:
 
     2026-12-15T00:31Z · phone:casey · t:hub-restructure · hub-ledger · !rename · refs:main cf500be · ok · rb:revert 3
 
-- `ts` — **UTC only**, ISO 8601 with `Z`. This account runs on Eastern time, and a
-  ledger where one surface writes local and another writes UTC is a ledger whose
-  ordering is a lie.
+- `ts` — **UTC only**, ISO 8601 with `Z`, and it is the time the action **finished**.
+  This account runs on Eastern time, and a ledger where one surface writes local and
+  another writes UTC is a ledger whose ordering is a lie.
 - `!` prefix — destructive: `!delete !rename !revert !force !archive !overwrite
   !schema-drop`. Grep for `!` to see every risky move the account has made.
 - `outcome` — `ok` | `partial` | `failed` | `reverted`.
@@ -44,7 +51,9 @@ in, and it is already the unit the claim file uses, so one `tid` joins them.
 ## Correction
 
 Never edit a past line. Append a new one carrying `corrects: <ts of the wrong line>`.
-The ledger is append-only (L5) and the error is itself information.
+The ledger is append-only (L5) and the error is itself information. If you must
+rewrite a file for a legitimate reason, mark the rewrite itself as a `!overwrite`
+event with `corrects:` covering the range.
 
 ## Rules
 
@@ -55,8 +64,8 @@ The ledger is append-only (L5) and the error is itself information.
   of the task that caused it, which turns the ledger into a graph: agent → task →
   repo, with events as edges. *What did this task touch* is then one grep.
 - Never put secrets, tokens or credentials here. Repo names, branch names, SHAs only.
-- If the ledger and reality disagree, reality wins and the ledger is a bug. Fix it
-  in the same commit.
+- If the ledger and reality disagree, reality wins and the ledger is a bug. Fix it in
+  the same commit.
 
 ## Reading it
 
