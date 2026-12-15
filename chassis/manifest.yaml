@@ -2,6 +2,7 @@
 pinned_spec: hub-chassis@2.2.0
 created: 2026-12-15
 stamped_by: phone:casey:t:hub-restructure
+updated: 2026-12-15T09:58Z · phone:casey:t:hub-audit
 
 # Three strata earned. Six would have been theatre: this repo has no code, no
 # deploy target and no users beyond the agents writing into it.
@@ -27,7 +28,7 @@ strata:
       desktop: mutate
       scout: mutate
       iris: mutate
-    observed_at: 2026-12-15
+    observed_at: 2026-12-15T09:56Z
 
   - id: evolution
     concern: how the ledger's own shape changed and why
@@ -54,4 +55,10 @@ reconcile:
   checks:
     - every claim older than 24h must have a matching event, else flag SUSPENDED
     - every destructive event must name a rollback, else flag UNDOABLE
-    - RECENT.md must be no older than the newest event file
+    - every event must have a matching claim, else flag UNLOCKED
+    - a claim file is stale if older than the newest event naming its tid
+    - RECENT.md must state a coverage watermark at or after its newest included
+      event. The original wording, "no older than the newest event file", is
+      unsatisfiable: regenerating RECENT.md is itself an event, so the file is
+      forever one line behind. A watermark makes the staleness visible instead of
+      making the check permanently red.
