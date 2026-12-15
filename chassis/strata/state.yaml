@@ -97,6 +97,49 @@
   observed_at: 2026-12-15T09:33Z
   stamped_by: phone:casey:t:hub-audit
 
+- id: state:write-truncation
+  kind: risk
+  stratum: state
+  name: Whole-file writes can truncate silently
+  status: active
+  confidence: verified
+  why: intent:purpose
+  detail: >
+    A write larger than the agent's output budget is cut off mid-content. GitHub
+    commits whatever arrives and returns a success status with a real SHA, so the
+    agent believes the file is complete. Two files were destroyed this way on
+    2026-12-15: skills/chassis/SKILL.md (5900 to 3085 bytes) and this repo's
+    chassis/events.log (to 781 bytes). Both were rebuilt only because they had
+    been read into context minutes earlier.
+  mitigation: read back after every whole-file write; keep writes under ~6KB
+  blast_radius: [hub-chassis, hub-ledger, hub-conventions, hub-registry]
+  valid_from: 2026-12-15
+  valid_to: null
+  observed_at: 2026-12-15T10:57Z
+  stamped_by: phone:casey:t:error-audit
+  relations:
+    - type: realizes
+      to: intent:purpose
+
+- id: manifest:write-budget
+  kind: constraint
+  stratum: state
+  name: Six KB per write, eight KB per register
+  status: active
+  confidence: verified
+  why: state:write-truncation
+  detail: >
+    GitHub has no append, so every append to an append-only register is a
+    whole-file rewrite. A register that grows past the safe rewrite size becomes
+    un-writable, and the only escape is a destructive rewrite — the act its own
+    header forbids. Hence a hard budget: never send more than ~6KB in one write,
+    and rotate an append-only file into dated segments at ~8KB. Rotation is
+    !archive, logged, and moves content unchanged.
+  valid_from: 2026-12-15
+  valid_to: null
+  observed_at: 2026-12-15T10:57Z
+  stamped_by: phone:casey:t:error-audit
+
 - id: state:unknown-scout-writes
   kind: unknown
   stratum: state
