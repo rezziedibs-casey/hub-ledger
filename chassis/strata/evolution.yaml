@@ -1,0 +1,96 @@
+# chassis/strata/evolution.yaml — decisions and lessons
+# File form: chassis/decisions/. This stratum is the index.
+
+- id: evo:d1-two-registers
+  kind: decision
+  stratum: evolution
+  name: D1 — claim and record are separate files
+  status: active
+  confidence: verified
+  why: intent:purpose
+  decision: >
+    Split the roster into two registers in one repo. agents/ holds mutable
+    present-tense claims; events/ holds append-only past-tense records.
+  consequence: >
+    Two questions get answered that one file could not: who is busy now, and
+    what changed last night. Cost is a second write per task, accepted because
+    the second write is one line.
+  supersedes: null
+  date: 2026-12-14
+  decided_by: sire
+  stamped_by: phone:casey:t:hub-restructure
+
+- id: evo:d2-per-task
+  kind: decision
+  stratum: evolution
+  name: D2 — granularity is the task
+  status: active
+  confidence: verified
+  why: intent:non-goal-paperwork
+  decision: One event line per task, not per commit and not per session.
+  consequence: >
+    Per commit yields ~40 unread lines a day. Per session loses the boundary
+    between unrelated jobs. The task is already the unit of the claim file, so
+    tid joins the two registers into one graph for free.
+  date: 2026-12-14
+  decided_by: sire
+  stamped_by: phone:casey:t:hub-restructure
+
+- id: evo:d3-agents-only
+  kind: decision
+  stratum: evolution
+  name: D3 — humans do not clock in
+  status: active
+  confidence: verified
+  why: intent:constraint-agents-only
+  decision: Agents only, with human commits recorded as observations.
+  consequence: Zero friction for Sire; the ledger still explains human changes.
+  date: 2026-12-14
+  decided_by: sire
+  stamped_by: phone:casey:t:hub-restructure
+
+- id: evo:d4-direct-main
+  kind: decision
+  stratum: evolution
+  name: D4 — direct-to-main permitted on hub ledgers
+  status: active
+  confidence: verified
+  why: intent:purpose
+  decision: >
+    The blanket "main is protected, nobody pushes to main" rule is amended for
+    hub-* ledgers only. Project repos keep the rule.
+  consequence: >
+    A roster that needs a pull request to record a claim is a roster nobody
+    keeps. L4 survives because it is enforced where it matters, on intent
+    strata inside project repos, not on a log of who is busy.
+  supersedes: null
+  date: 2026-12-14
+  decided_by: sire
+  stamped_by: phone:casey:t:hub-restructure
+
+- id: evo:l1-name-implies-purpose
+  kind: lesson
+  stratum: evolution
+  name: A repo named for a verb will be used like one
+  status: active
+  confidence: verified
+  why: intent:purpose
+  lesson: >
+    hub-work invited a to-do list. hub-ledger invites a record. The first
+    version was built to answer one question and the name narrowed what agents
+    thought to ask of it. Naming is schema.
+  date: 2026-12-14
+  stamped_by: phone:casey:t:hub-restructure
+
+- id: evo:l2-absence-is-signal
+  kind: lesson
+  stratum: evolution
+  name: The gap between registers is the alarm
+  status: active
+  confidence: inferred
+  why: intent:purpose
+  lesson: >
+    A live claim with no matching event means a task died mid-flight. The value
+    is in the join, not either register alone. Untested at scale.
+  date: 2026-12-14
+  stamped_by: phone:casey:t:hub-restructure
