@@ -2,7 +2,7 @@
 pinned_spec: hub-chassis@2.2.0
 created: 2026-12-15
 stamped_by: phone:casey:t:hub-restructure
-updated: 2026-12-15T09:58Z · phone:casey:t:hub-audit
+updated: 2026-12-15T10:02Z · phone:casey:t:hub-audit
 
 # Three strata earned. Six would have been theatre: this repo has no code, no
 # deploy target and no users beyond the agents writing into it.
@@ -57,8 +57,17 @@ reconcile:
     - every destructive event must name a rollback, else flag UNDOABLE
     - every event must have a matching claim, else flag UNLOCKED
     - a claim file is stale if older than the newest event naming its tid
-    - RECENT.md must state a coverage watermark at or after its newest included
-      event. The original wording, "no older than the newest event file", is
-      unsatisfiable: regenerating RECENT.md is itself an event, so the file is
-      forever one line behind. A watermark makes the staleness visible instead of
-      making the check permanently red.
+    - RECENT.md must carry a watermark at or after its newest counted event
+
+exclusions:
+  # Regenerating RECENT.md is NOT an event. It is a projection over the log, not
+  # work on a repo. Logging it would make the summary permanently one line behind
+  # its own record and start an infinite regress: every log line saying "I
+  # regenerated the summary" needs its own log line.
+  #
+  # This rule replaced an earlier, weaker one. The first fix for the unsatisfiable
+  # "RECENT.md must be no older than the newest event" check was a watermark that
+  # admitted the lag. The watermark is still there for readers, but the regress is
+  # now closed at the source instead of being described politely.
+  - RECENT.md regeneration commits
+  - commits that only update this manifest's observed_at fields
