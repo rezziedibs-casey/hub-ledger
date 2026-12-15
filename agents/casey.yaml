@@ -1,30 +1,35 @@
 agent: casey
 surface: phone
 state: working
-updated: 2026-12-15T11:01:00Z
+updated: 2026-12-15T14:04:00Z
 holds:
+  - tid: t:sync-drift
+    repo: hub-chassis
+    branch: main
+    task: resync the phone chassis skill and the workspace SEED mirror to the post-error-audit rules
+    state: active
+    since: 2026-12-15T14:04:00Z
+    until: null
+    note: >
+      Claimed BEFORE the work, which is the entire point of this register and the
+      one step t:error-audit skipped. Spans four places: hub-chassis (the skill,
+      which turns out to be missing the write-safety rules it should carry),
+      hub-ledger (this claim, events, RECENT, its own chassis), the phone's
+      installed skill, and the workspace paste mirror.
   - tid: t:error-audit
     repo: hub-ledger
     branch: main
     task: audit this session's failures, write the prevention rules into the spec
-    state: active
+    state: done
     since: 2026-12-15T10:57:00Z
-    until: null
+    until: 2026-12-15T13:44:00Z
     note: >
       CLAIMED LATE. The first two writes of this task (chassis/events.log a618b67,
       chassis/friction.log b0c85b2) landed at 10:59Z, before this claim existed.
       That is the UNLOCKED row in the reconcile table, committed by the agent that
       wrote the table. Recorded here rather than quietly backdated, because a claim
       written after the work is a reconstruction, and reconstructions get believed
-      when they should be checked.
-  - tid: t:hub-audit
-    repo: hub-ledger
-    branch: main
-    task: post-rename consistency sweep across the four hub repos
-    state: done
-    since: 2026-12-15T09:33:00Z
-    until: 2026-12-15T10:06:00Z
-    note: released. visible 24h per the loop, then drop from holds.
+      when they should be checked. Released: rules are on the remote at 13:44Z.
 notes: >
   Hub restructure after Sire's review. Conventions had been empty on the remote
   since 2026-12-02 while drafted versions sat in the phone workspace — law 8 and
@@ -38,6 +43,11 @@ notes: >
   detected it. Fixes adopted: read back after every whole-file write, a ~6KB
   write budget, and segment rotation for append-only registers, because GitHub
   has no append and a register that outgrows a safe rewrite becomes un-writable.
+
+  2026-12-15 t:sync-drift: those fixes went to the places humans read
+  (conventions, SEED) and not to the place agents read (skills/chassis). A rule
+  that is not on the highest-traffic read path for the operation it governs is a
+  rule that will be broken by the next agent who never saw it.
 
   Nothing here should sit in `waiting-review` or carry `blocked_on` for more than
   a day. That is a dead task, not a paused one.
