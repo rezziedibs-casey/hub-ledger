@@ -1,0 +1,83 @@
+# chassis/strata/state.yaml — what is true right now
+# This stratum does not copy the ledger (L1). It points at it and records only
+# facts that are true at this moment and will not be true later.
+
+- id: state:name-lag
+  kind: risk
+  stratum: state
+  name: Repo still named hub-work
+  status: active
+  confidence: verified
+  why: intent:purpose
+  detail: >
+    Every reference in hub-registry, hub-conventions and hub-chassis now says
+    hub-ledger. The remote name is still hub-work. GitHub keeps redirects on a
+    rename, so nothing is broken, but stale prose is worse than a broken link.
+  blast_radius: [hub-registry, hub-conventions, hub-chassis]
+  valid_from: 2026-12-15
+  valid_to: null
+  observed_at: 2026-12-15
+  stamped_by: phone:casey:t:hub-restructure
+  relations:
+    - type: conflictsWith
+      to: state:references-updated
+
+- id: state:references-updated
+  kind: fact
+  stratum: state
+  name: All hub prose says hub-ledger
+  status: active
+  confidence: verified
+  why: intent:purpose
+  detail: Four files updated in the same push as this bootstrap.
+  valid_from: 2026-12-15
+  valid_to: null
+  observed_at: 2026-12-15
+  stamped_by: phone:casey:t:hub-restructure
+
+- id: state:registers-live
+  kind: capability
+  stratum: state
+  name: Both registers writable
+  status: active
+  confidence: verified
+  why: intent:purpose
+  detail: >
+    agents/ existed before this push. events/ exists from it. First live event
+    written 2026-12-15T00:31Z.
+  valid_from: 2026-12-15
+  valid_to: null
+  observed_at: 2026-12-15
+  stamped_by: phone:casey:t:hub-restructure
+
+- id: state:backfill-flagged
+  kind: fact
+  stratum: state
+  name: 2026-12-14 events are reconstructed
+  status: active
+  confidence: verified
+  why: intent:constraint-append-only
+  detail: >
+    Six lines carry backfill: true. They describe work done before the record
+    register existed. Honest history beats clean history; a reader must be able
+    to tell recorded from reconstructed.
+  valid_from: 2026-12-15
+  valid_to: null
+  observed_at: 2026-12-15
+  stamped_by: phone:casey:t:hub-restructure
+
+- id: state:unknown-scout-writes
+  kind: unknown
+  stratum: state
+  name: Scouts have never written here
+  status: unknown
+  confidence: inferred
+  why: intent:purpose
+  detail: >
+    The claim-before-work rule has not been exercised by a scout. Whether a
+    scout with sealed memory and no desktop remembers to append an event is the
+    single assumption this design rests on, and it is untested.
+  valid_from: 2026-12-15
+  valid_to: null
+  observed_at: 2026-12-15
+  stamped_by: phone:casey:t:hub-restructure
