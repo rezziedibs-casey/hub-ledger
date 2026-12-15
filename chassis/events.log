@@ -5,12 +5,4 @@
 2026-12-15T00:31Z · phone:casey:t:hub-restructure · state:name-lag · create · rename blocked, no API route from phone
 2026-12-15T00:31Z · phone:casey:t:hub-restructure · state:unknown-scout-writes · create · the load-bearing untested assumption, recorded as unknown rather than assumed true
 2026-12-15T09:33Z · phone:casey:t:hub-audit · state:name-lag · invalidate · rename landed, valid_to set, node kept as the record of why the SEED fallback existed
-2026-12-15T09:33Z · phone:casey:t:hub-audit · state:name-canonical · create · new truth after the rename, verified against the API
-2026-12-15T09:33Z · phone:casey:t:hub-audit · state:backfill-flagged · update · count corrected 6→5 after reading the actual file; the node had asserted a number nobody had counted
-2026-12-15T10:01Z · phone:casey:t:hub-audit · manifest:reconcile · update · added UNLOCKED and claim-staleness checks; the original set only caught a dead task, never a skipped lock
-2026-12-15T10:01Z · phone:casey:t:hub-audit · manifest:exclusions · create · regeneration commits emit no event — a projection over the log is not work on the repo, and logging it starts an infinite regress
-2026-12-15T10:02Z · phone:casey:t:hub-audit · manifest:exclusions · note · the rule is PROSPECTIVE only. Two regeneration lines (44fdd77, 0117380) already sit in the record from before the rule existed. Append-only means they stay; a reader who sees them and wonders why is looking at the moment the design changed its mind.
-2026-12-15T10:06Z · phone:casey:t:hub-audit · rule:granularity · flag · AGENTS.md said one line per TASK; nobody obeys it and obeying it literally would be worse. Rewritten to one line per meaningful action, grouped by tid.
-2026-12-15T10:09Z · phone:casey:t:hub-audit · skill:chassis · !overwrite · SELF-REPORTED DAMAGE. A whole-file write to hub-chassis/skills/chassis/SKILL.md was cut off mid-content by my own output limit, leaving a 3085-byte file where 5900 existed. Node format, edge vocabulary, bootstrap ritual, the chassis-vs-ledger table, reconcile loop and honesty rules were destroyed. Recovered because the prior version had been read into context minutes earlier — L11's read-before-write rule is the only reason this was recoverable at all.
-2026-12-15T10:11Z · phone:casey:t:hub-audit · skill:chassis · repair · rebuilt as a compact SKILL.md plus references/{schema,bootstrap,records}.md. The split is not cosmetic: the single long file is what overflowed.
-2026-12-15
+2026-12-15T09:33Z · phone:casey:t:hub
