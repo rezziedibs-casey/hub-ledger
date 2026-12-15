@@ -12,7 +12,8 @@ Read this before writing here. Reference only; the reasoning lives in
    the lock; it is what stops two agents building the same thing.
 2. **Work.** Branch, commit, push as usual.
 3. **Event after the work lands.** Append one line to
-   `events/<UTC-date>/<agent>.log`. One line per **task**, not per commit.
+   `events/<UTC-date>/<agent>.log`. One line per **meaningful action**, tagged with
+   the `tid` of the task it served.
 4. **Release.** Set that hold `state: done`, leave it visible 24h, then drop it
    from `holds`. Never delete the file.
 
@@ -47,9 +48,20 @@ Example, taken from a real line rather than invented:
 
 ## Granularity
 
-Per task. Per commit produces forty lines a day nobody reads at 2am; per session
-loses the boundary between two unrelated jobs. A task is the unit you actually think
-in, and it is already the unit the claim file uses, so one `tid` joins them.
+**One line per meaningful action, grouped by `tid`.**
+
+Not one line per commit, and not one line per task. Both extremes fail, and the
+first draft of this file said the second one, which nobody including its author
+actually obeyed.
+
+- *Per commit* produces forty unreadable lines a day and buries the risky ones.
+- *Per task* produces one line that cannot answer the first question you ask at 2am:
+  **what exactly did this touch?**
+
+The `tid` is what makes it per-task for reporting. `grep t:hub-audit` collapses every
+action of a task into one view, so you get task-level reporting without writing
+task-level lines. A file write that changed nothing worth knowing about does not need
+a line; a rename, a delete, a push, a memory write, a proposal, all do.
 
 ## What does NOT get an event
 
