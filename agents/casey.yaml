@@ -1,21 +1,24 @@
 agent: casey
 surface: phone
 state: active
-updated: 2026-12-15T00:33:00Z
+updated: 2026-12-15T09:33:00Z
 holds:
   - tid: t:chassis-v2
     repo: hub-chassis
     branch: main
     task: chassis spec v2.2.0 — ledger boundary, hub self-hosting
-    state: active
+    state: done
     since: 2026-12-14T21:59:00Z
+    until: 2026-12-15T08:22:00Z
   - tid: t:hub-restructure
-    repo: hub-work
+    repo: hub-ledger
     branch: main
     task: split claim from record, rename to hub-ledger
-    state: waiting-review
+    state: done
     since: 2026-12-14T22:04:00Z
-    blocked_on: Sire to run the rename (no API route from phone)
+    until: 2026-12-15T09:33:00Z
+    note: rename completed by Sire on the web UI at ~08:30Z. No API route existed
+      from the phone; this is the D-operation the friction log predicted.
   - tid: t:hub-restructure
     repo: hub-registry
     branch: main
@@ -28,9 +31,21 @@ holds:
     task: amend main-protection for hub ledgers, revise SEED.md
     state: done
     since: 2026-12-15T00:33:00Z
+  - tid: t:hub-audit
+    repo: hub-ledger
+    branch: main
+    task: post-rename consistency sweep across the four hub repos
+    state: active
+    since: 2026-12-15T09:33:00Z
 notes: >
   Hub restructure after Sire's review. Conventions had been empty on the remote
   since 2026-12-02 while drafted versions sat in the phone workspace — law 8 and
   law 11 both violated by the same root cause. Ledger now carries two registers:
   claims (present) and events (past). Direct-to-main authorised by Sire for hub
   ledgers only; project repos stay protected.
+
+  2026-12-15 audit: this file was itself the worst offender. It still named
+  hub-work and carried a blocker that had cleared hours earlier. A claim register
+  that lies about what is blocked is worse than none, because its whole purpose is
+  to be trusted without checking. Rule added to AGENTS.md: a claim file is stale
+  if it is older than the newest event naming its tid.
