@@ -1,0 +1,4 @@
+# chassis/friction.log — where the protocol cost time it should not have
+# append only. zero lines here means nobody is reading, not that all is well.
+2026-12-15T00:31Z · phone:casey · SPEC §7 step 5 says branch and open a PR; hub ledgers are now direct-to-main by D4, so the ritual contradicts the convention for hub repos. fix: spec should state the exception, not leave each agent to reconcile two rules.
+2026-12-15T00:31Z · phone:casey · the phone has no route to PATCH /repos/{owner}/{repo}. bootstrap assumes a filesystem or gh; on a phone-only setup the rename step is unautomatable and must be handed to the human. fix: hub-chassis should record which operations need a desktop so agents stop discovering it mid-task.
