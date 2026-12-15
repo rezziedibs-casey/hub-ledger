@@ -2,7 +2,7 @@
 pinned_spec: hub-chassis@2.2.0
 created: 2026-12-15
 stamped_by: phone:casey:t:hub-restructure
-updated: 2026-12-15T11:04Z · phone:casey:t:error-audit
+updated: 2026-12-15T13:45Z · phone:casey:t:error-audit
 
 # Three strata earned. Six would have been theatre: this repo has no code, no
 # deploy target and no users beyond the agents writing into it.
@@ -60,7 +60,7 @@ reconcile:
     - RECENT.md must carry a watermark at or after its newest counted event
     - every node named in chassis/events.log must exist in a stratum file, else
       flag PHANTOM — the log described a change that was never applied
-    - any register above 8KB must have been rotated, else flag UNWRIATABLE
+    - any register above 8KB must have been rotated, else flag UNWRITABLE
 
 write_budget:
   max_bytes_per_write: 6000
