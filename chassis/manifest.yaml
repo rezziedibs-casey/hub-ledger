@@ -1,0 +1,57 @@
+# chassis/manifest.yaml — hub-ledger
+pinned_spec: hub-chassis@2.2.0
+created: 2026-12-15
+stamped_by: phone:casey:t:hub-restructure
+
+# Three strata earned. Six would have been theatre: this repo has no code, no
+# deploy target and no users beyond the agents writing into it.
+
+strata:
+  - id: intent
+    concern: why this ledger exists and what it must never become
+    cadence: quarterly
+    file: strata/intent.yaml
+    authority:
+      phone: decide
+      desktop: decide
+      scout: propose
+      iris: propose
+    observed_at: 2026-12-15
+
+  - id: state
+    concern: who is in the account now, and what happened recently
+    cadence: continuous
+    file: strata/state.yaml
+    authority:
+      phone: mutate
+      desktop: mutate
+      scout: mutate
+      iris: mutate
+    observed_at: 2026-12-15
+
+  - id: evolution
+    concern: how the ledger's own shape changed and why
+    cadence: on event
+    file: strata/evolution.yaml
+    authority:
+      phone: mutate
+      desktop: mutate
+      scout: propose
+      iris: propose
+    observed_at: 2026-12-15
+
+# Real things with no stratum. This list is the protocol's backlog (SPEC §4.3).
+unmapped:
+  - what: the event line grammar
+    why_no_stratum: it is a rule, not a fact — its home is hub-conventions and AGENTS.md
+  - what: repo inventory and owners
+    why_no_stratum: different concern and cadence — its home is hub-registry
+  - what: full commit history
+    why_no_stratum: git already holds it; copying it here would be a second home (L1)
+
+reconcile:
+  on_write: true
+  checks:
+    - every claim older than 24h must have a matching event, else flag SUSPENDED
+    - every destructive event must name a rollback, else flag UNDOABLE
+    - RECENT.md must be no older than the newest event file
