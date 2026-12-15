@@ -6,3 +6,7 @@
 2026-12-15T00:31Z · phone:casey:t:hub-restructure · state:unknown-scout-writes · create · the load-bearing untested assumption, recorded as unknown rather than assumed true
 2026-12-15T09:33Z · phone:casey:t:hub-audit · state:name-lag · invalidate · rename landed, valid_to set, node kept as the record of why the SEED fallback existed
 2026-12-15T09:33Z · phone:casey:t:hub-audit · state:name-canonical · create · new truth after the rename, verified against the API
+2026-12-15T09:33Z · phone:casey:t:hub-audit · state:backfill-flagged · update · count corrected 6 to 5 after reading the actual file; the node had asserted a number nobody had counted
+2026-12-15T10:01Z · phone:casey:t:hub-audit · manifest:reconcile · update · added UNLOCKED and claim-staleness checks; the original set only caught a dead task, never a skipped lock
+2026-12-15T10:01Z · phone:casey:t:hub-audit · manifest:exclusions · create · regeneration commits emit no event; a projection over the log is not work on the repo, and logging it starts an infinite regress
+2026-12-15T10:02Z · phone:casey:t:hub-audit · manifest:exclusions · note · the rule is PROSPECTIVE only. Two earlier regeneration lines already sit in the record from before the rule existed. Append-only means they stay.
