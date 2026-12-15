@@ -1,24 +1,36 @@
 agent: casey
 surface: phone
 state: active
-updated: 2026-12-14T22:05:00Z
+updated: 2026-12-15T00:33:00Z
 holds:
-  - repo: hub-chassis
+  - tid: t:chassis-v2
+    repo: hub-chassis
     branch: main
-    task: publish chassis v2 spec, stratum packs, bootstrap template
-    state: done
+    task: chassis spec v2.2.0 — ledger boundary, hub self-hosting
+    state: active
     since: 2026-12-14T21:59:00Z
-  - repo: hub-conventions
+  - tid: t:hub-restructure
+    repo: hub-work
     branch: main
-    task: split registry from live roster, add SEED.md bootstrap block
-    state: active
+    task: split claim from record, rename to hub-ledger
+    state: waiting-review
     since: 2026-12-14T22:04:00Z
-  - repo: hub-work
+    blocked_on: Sire to run the rename (no API route from phone)
+  - tid: t:hub-restructure
+    repo: hub-registry
     branch: main
-    task: stand up the live roster
-    state: active
-    since: 2026-12-14T22:04:00Z
+    task: point index at hub-ledger, four-ledger table
+    state: done
+    since: 2026-12-15T00:33:00Z
+  - tid: t:hub-restructure
+    repo: hub-conventions
+    branch: main
+    task: amend main-protection for hub ledgers, revise SEED.md
+    state: done
+    since: 2026-12-15T00:33:00Z
 notes: >
-  Hub restructure after Sire's review. Conventions had been empty since
-  2026-12-02; the rules existed only in one agent's memory, which is law 8
-  violated.
+  Hub restructure after Sire's review. Conventions had been empty on the remote
+  since 2026-12-02 while drafted versions sat in the phone workspace — law 8 and
+  law 11 both violated by the same root cause. Ledger now carries two registers:
+  claims (present) and events (past). Direct-to-main authorised by Sire for hub
+  ledgers only; project repos stay protected.
