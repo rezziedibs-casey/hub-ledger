@@ -2,7 +2,7 @@
 pinned_spec: hub-chassis@2.2.0
 created: 2026-12-15
 stamped_by: phone:casey:t:hub-restructure
-updated: 2026-12-15T10:02Z · phone:casey:t:hub-audit
+updated: 2026-12-15T11:04Z · phone:casey:t:error-audit
 
 # Three strata earned. Six would have been theatre: this repo has no code, no
 # deploy target and no users beyond the agents writing into it.
@@ -28,7 +28,7 @@ strata:
       desktop: mutate
       scout: mutate
       iris: mutate
-    observed_at: 2026-12-15T09:56Z
+    observed_at: 2026-12-15T11:02Z
 
   - id: evolution
     concern: how the ledger's own shape changed and why
@@ -58,6 +58,20 @@ reconcile:
     - every event must have a matching claim, else flag UNLOCKED
     - a claim file is stale if older than the newest event naming its tid
     - RECENT.md must carry a watermark at or after its newest counted event
+    - every node named in chassis/events.log must exist in a stratum file, else
+      flag PHANTOM — the log described a change that was never applied
+    - any register above 8KB must have been rotated, else flag UNWRIATABLE
+
+write_budget:
+  max_bytes_per_write: 6000
+  rotate_append_only_at: 8000
+  verify: read back after every whole-file write and compare the tail
+  why: >
+    Added 2026-12-15 after two whole-file writes were silently truncated by the
+    agent's own output limit. GitHub commits whatever arrives and returns success
+    with a real SHA, so the write response cannot be used as evidence of
+    completeness. This API has no append, so an oversized append-only register is
+    un-writable except destructively — hence rotation rather than hope.
 
 exclusions:
   # Regenerating RECENT.md is NOT an event. It is a projection over the log, not
