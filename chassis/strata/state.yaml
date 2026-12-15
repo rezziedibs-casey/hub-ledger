@@ -1,12 +1,13 @@
 # chassis/strata/state.yaml — what is true right now
 # This stratum does not copy the ledger (L1). It points at it and records only
 # facts that are true at this moment and will not be true later.
+# Facts are invalidated with valid_to, never deleted (L6).
 
 - id: state:name-lag
   kind: risk
   stratum: state
   name: Repo still named hub-work
-  status: active
+  status: resolved
   confidence: verified
   why: intent:purpose
   detail: >
@@ -15,12 +16,39 @@
     rename, so nothing is broken, but stale prose is worse than a broken link.
   blast_radius: [hub-registry, hub-conventions, hub-chassis]
   valid_from: 2026-12-15
-  valid_to: null
+  valid_to: 2026-12-15
+  resolved_by: state:name-canonical
   observed_at: 2026-12-15
-  stamped_by: phone:casey:t:hub-restructure
+  stamped_by: phone:casey:t:hub-audit
+  note: >
+    Invalidated, not deleted. This node is the record of a real risk that existed
+    for nine hours and was the reason SEED.md carried a fallback line. Deleting it
+    would erase why that fallback was ever written.
   relations:
     - type: conflictsWith
       to: state:references-updated
+    - type: supersededBy
+      to: state:name-canonical
+
+- id: state:name-canonical
+  kind: fact
+  stratum: state
+  name: hub-ledger is the canonical remote name
+  status: active
+  confidence: verified
+  why: intent:purpose
+  detail: >
+    Sire renamed hub-work → hub-ledger on the web UI 2026-12-15. Verified against
+    the API: GET /repos/rezziedibs-casey/hub-ledger returns the tree, and
+    events/ resolves with both date directories present. Redirects kept, so the
+    old address still resolves and nothing written before the rename is broken.
+  valid_from: 2026-12-15
+  valid_to: null
+  observed_at: 2026-12-15T09:33Z
+  stamped_by: phone:casey:t:hub-audit
+  relations:
+    - type: realizes
+      to: intent:purpose
 
 - id: state:references-updated
   kind: fact
@@ -29,11 +57,14 @@
   status: active
   confidence: verified
   why: intent:purpose
-  detail: Four files updated in the same push as this bootstrap.
+  detail: >
+    Updated in the bootstrap push and swept again in the 09:33Z audit. SEED.md no
+    longer offers hub-work as a fallback — after the rename that line taught every
+    agent on every surface a dead name.
   valid_from: 2026-12-15
   valid_to: null
-  observed_at: 2026-12-15
-  stamped_by: phone:casey:t:hub-restructure
+  observed_at: 2026-12-15T09:33Z
+  stamped_by: phone:casey:t:hub-audit
 
 - id: state:registers-live
   kind: capability
@@ -58,13 +89,13 @@
   confidence: verified
   why: intent:constraint-append-only
   detail: >
-    Six lines carry backfill: true. They describe work done before the record
-    register existed. Honest history beats clean history; a reader must be able
-    to tell recorded from reconstructed.
+    Five lines in events/2026-12-14/casey.log carry backfill: true. They describe
+    work done before the record register existed. Honest history beats clean
+    history; a reader must be able to tell recorded from reconstructed.
   valid_from: 2026-12-15
   valid_to: null
-  observed_at: 2026-12-15
-  stamped_by: phone:casey:t:hub-restructure
+  observed_at: 2026-12-15T09:33Z
+  stamped_by: phone:casey:t:hub-audit
 
 - id: state:unknown-scout-writes
   kind: unknown
