@@ -20,16 +20,17 @@ Read this before writing here. Reference only; the reasoning lives in
 prediction wearing the format of a record. If the action then fails and the line
 stands, the ledger has invented history — and history is the one thing here that
 gets trusted without checking. This rule was earned on 2026-12-15 when the agent
-that wrote it committed exactly that error; see
-`events/2026-12-15/casey.log`, last line, self-reported.
+that wrote it committed exactly that error; see the `!overwrite` line at
+`2026-12-15T00:43Z` in `events/2026-12-15/casey.log`, self-reported with
+`corrects:` covering the range. Do not look for it by position — this file grows.
 
 ## The event line
 
     <ts> · <surface:agent> · <tid> · <repo> · <action> · refs:<branch> <sha> · <outcome> · rb:<rollback>
 
-Example:
+Example, taken from a real line rather than invented:
 
-    2026-12-15T00:31Z · phone:casey · t:hub-restructure · hub-ledger · !rename · refs:main cf500be · ok · rb:revert 3
+    2026-12-15T09:56Z · human · t:hub-restructure · hub-work · !rename → hub-ledger · refs:main — · ok · rb:!rename back · observed: true
 
 - `ts` — **UTC only**, ISO 8601 with `Z`, and it is the time the action **finished**.
   This account runs on Eastern time, and a ledger where one surface writes local and
@@ -41,12 +42,24 @@ Example:
   was not safe to take.
 - `backfill: true` — appended after the fact rather than live. Honest history beats
   clean history.
+- `observed: true` — a human action recorded by an agent. Agents clock in; humans are
+  logged when found.
 
 ## Granularity
 
 Per task. Per commit produces forty lines a day nobody reads at 2am; per session
 loses the boundary between two unrelated jobs. A task is the unit you actually think
 in, and it is already the unit the claim file uses, so one `tid` joins them.
+
+## What does NOT get an event
+
+A commit that only regenerates a derived view — `RECENT.md` — or only refreshes
+`observed_at` fields. A projection over the log is not work on the repo.
+
+This matters more than it looks. If regenerating the summary counts as an event, the
+summary is stale the instant it is correct, and the act of fixing that needs another
+event. The rule is in `chassis/manifest.yaml` under `exclusions`, and it was found by
+hitting the regress three times in one audit.
 
 ## Correction
 
@@ -66,14 +79,30 @@ event with `corrects:` covering the range.
 - Never put secrets, tokens or credentials here. Repo names, branch names, SHAs only.
 - If the ledger and reality disagree, reality wins and the ledger is a bug. Fix it in
   the same commit.
+- `hub-work` is a **dead name**. It was this repo before the 2026-12-15 rename. The
+  redirect works, which is exactly why a stale reference is dangerous: it reads as
+  fact instead of failing.
 
 ## Reading it
 
-Newest first, without fetching every file: open `RECENT.md`. To trace one task
-across repos, grep its `tid` through `events/`.
+Newest first, without fetching every file: open `RECENT.md`. Check its **watermark**,
+not its generation time — the watermark names the newest event counted. To trace one
+task across repos, grep its `tid` through `events/`.
 
 ## Reconcile
 
 On any write here, regenerate `RECENT.md` from the last 48 hours of event files and
-flag any claim older than 24 hours with no matching event as `SUSPENDED`. That flag
-is the point of the whole repo.
+run four checks:
+
+| gap | meaning |
+|---|---|
+| claim older than 24h, no event | **SUSPENDED** — a task died mid-flight |
+| destructive event, no `rb:` | **UNDOABLE** — someone acted without a rollback |
+| event, no matching claim | **UNLOCKED** — the lock was skipped |
+| claim older than newest event naming its `tid` | **STALE** — the register is lying |
+
+The first two are the obvious ones. The third is the common one and the reason this
+table has four rows: an agent that does the work and logs it but never claims it
+makes the collision register decorative while looking perfectly healthy. The fourth
+row exists because `agents/casey.yaml` sat an hour past a cleared blocker and still
+said `waiting-review`.
