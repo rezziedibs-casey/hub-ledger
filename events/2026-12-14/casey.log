@@ -1,0 +1,7 @@
+# casey · 2026-12-14 · UTC
+# format: ts · actor · tid · repo · action · refs · outcome · rb:<rollback>
+2026-12-14T21:59Z · phone:casey · t:chassis-v2 · hub-chassis · create+push · refs:main 04af291 · ok · rb:delete-repo · backfill: true
+2026-12-14T22:04Z · phone:casey · t:hub-restructure · hub-conventions · write · refs:main ed5977e · ok · rb:revert · backfill: true
+2026-12-14T22:05Z · phone:casey · t:hub-restructure · hub-registry · write · refs:main dc4826b · ok · rb:revert · backfill: true
+2026-12-14T22:06Z · phone:casey · t:hub-restructure · hub-work · create+push · refs:main cf500be · ok · rb:delete-repo · backfill: true · note: stood up as roster only, no record register
+2026-12-14T22:12Z · phone:casey · t:chassis-v2 · hub-chassis · !overwrite · refs:main CHANGELOG.md · reverted · rb:revert 10ff7f3 · backfill: true · note: replaced a file unread, destroyed the v2.0.0 entry, recovered from history. Law 11 and its "read before you replace" corollary came from this line.
