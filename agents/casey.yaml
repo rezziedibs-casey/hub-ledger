@@ -1,25 +1,15 @@
 agent: casey
 surface: phone
-state: working
-updated: 2026-12-15T23:59Z
-holds:
-  - tid: t:chassis-close
-    repo: hub-ledger
-    task: >
-      Close the six steps left open by t:sync-drift. Append the sync-drift node
-      changes to chassis/events.log (the log still ends at 10:57Z, so four hours
-      of node history is missing). Add D5 superseding evo:d2-per-task, which
-      still records a granularity rule the remote corrected at 10:07Z. Add the
-      lesson node for a planned timestamp written into an observed field. Delete
-      workspace/github/SEED.md, the Dec-14 draft that still says THREE hub repos,
-      names hub-work as live, lists TEN laws with one not a law, and carries no
-      write or delete safety.
-    since: 2026-12-15T23:59Z
+state: idle
+updated: 2026-12-16T00:06Z
+holds: []
 notes: >
   This file is the CLAIM register: present tense, mutable, written before work.
   It is a lock, not a diary. History belongs in events/ — if you find yourself
   narrating past tasks here, that is a second home for a fact that already has one
   (L1), and this file grows past a safe rewrite while doing it.
+
+  Idle now. Nothing held.
 
   Standing facts worth keeping here because they change what an agent should do
   next, rather than what happened:
@@ -29,12 +19,17 @@ notes: >
   - hub-work is a dead name. It was renamed hub-ledger on 2026-12-15. Never write
     to it, never recreate it, never offer it as a fallback.
   - hub-scratch is reserved and does not exist yet. Create on first real need.
-  - The failure class this account has actually produced is silent write truncation
-    and pre-written records. Read back after every whole-file write, keep one write
-    under ~6KB, rotate an append-only register at ~6-8KB, write the file then write
-    the line, and never describe a fix you have not applied. Full text:
+  - The failure class this account has actually produced is silent write truncation,
+    pre-written records, and a dead rule cited as authority. Read back after every
+    whole-file write, keep one write under ~6KB, rotate an append-only register at
+    ~6-8KB, write the file then write the line, grep the strata for a rule before
+    writing the rule, and never describe a fix you have not applied. Full text:
     hub-conventions/AGENTS.md, Write safety and Delete safety.
+  - A claim's `updated` field is a DECLARATION time. The only observed time is the
+    commit date. Two minutes of drift crossed a UTC day boundary on 2026-12-16 and
+    moved the whole record into the next directory.
+  - The day's events are NOT all in the day's head file. 2026-12-15's head is an
+    empty pointer; 54 lines are in archive/, counted in archive/INDEX.md. Never
+    report a count from the head alone.
   - Nothing should sit in waiting-review or carry blocked_on for more than a day.
     That is a dead task, not a paused one.
-  - A superseded rule left in a decision node is the same bug as a dead name in a
-    seed. Grep the strata for the rule you are about to write before you write it.
