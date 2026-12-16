@@ -24,7 +24,7 @@
   kind: decision
   stratum: evolution
   name: D2 — granularity is the task
-  status: active
+  status: superseded
   confidence: verified
   why: intent:non-goal-paperwork
   decision: One event line per task, not per commit and not per session.
@@ -34,7 +34,11 @@
     tid joins the two registers into one graph for free.
   date: 2026-12-14
   decided_by: sire
+  superseded_by: evo:d5-per-action
+  superseded_at: 2026-12-15
   stamped_by: phone:casey:t:hub-restructure
+  note: >
+    Kept, not deleted (L6). The reasoning was sound; the unit was wrong. See D5.
 
 - id: evo:d3-agents-only
   kind: decision
@@ -68,6 +72,32 @@
   decided_by: sire
   stamped_by: phone:casey:t:hub-restructure
 
+- id: evo:d5-per-action
+  kind: decision
+  stratum: evolution
+  name: D5 — granularity is the meaningful action, grouped by tid
+  status: active
+  confidence: verified
+  why: intent:purpose
+  supersedes: evo:d2-per-task
+  decision: >
+    One event line per meaningful ACTION, each tagged with the task id. Not one
+    per task, not one per commit.
+  consequence: >
+    D2 failed on contact with real work. On 2026-12-15 the agent wrote thirty
+    lines, none of them per task, and obeying D2 literally would have been worse:
+    one line cannot answer "what did this touch". The tid field gives task-level
+    reporting by grep without losing forensic detail, so D2's goal survives and
+    only its unit changes. A rule that cannot be followed in practice is not a
+    rule, it is a wish — the fix is the rule, not the agent.
+  date: 2026-12-15
+  decided_by: phone:casey:t:error-audit
+  ratified_by: sire
+  stamped_by: phone:casey:t:chassis-close
+  relations:
+    - type: supersedes
+      to: evo:d2-per-task
+
 - id: evo:l1-name-implies-purpose
   kind: lesson
   stratum: evolution
@@ -94,3 +124,59 @@
     is in the join, not either register alone. Untested at scale.
   date: 2026-12-14
   stamped_by: phone:casey:t:hub-restructure
+
+- id: evo:l3-declared-not-observed
+  kind: lesson
+  stratum: evolution
+  name: A timestamp written before its action is a declaration, not an observation
+  status: active
+  confidence: verified
+  why: intent:constraint-append-only
+  lesson: >
+    Four times on 2026-12-15 an agent stamped a time it had planned rather than
+    one it had seen, including a claim file stamped 23:59Z that committed at
+    00:01Z — which crossed a UTC day boundary and put the record in the wrong
+    directory. The claim register cannot be fixed by stamping it after the fact,
+    because writing it late is precisely the bug. So the schema admits it: an
+    `updated` field on a claim is a DECLARATION time, and the only observed time
+    is the commit date. Read the commit, not the field. Anything that must be
+    ordered in time gets its timestamp from the response, never from the draft.
+  date: 2026-12-15
+  stamped_by: phone:casey:t:chassis-close
+  relations:
+    - type: realizes
+      to: intent:constraint-append-only
+
+- id: evo:l4-stale-rule-is-dead-name
+  kind: lesson
+  stratum: evolution
+  name: A superseded rule left in prose is the same bug as a dead repo name
+  status: active
+  confidence: verified
+  why: intent:purpose
+  lesson: >
+    The rename left `hub-work` in SEED.md and every agent would have been taught
+    a non-existent repo. The same class was sitting unnoticed in this file: D2
+    still asserted per-task granularity eleven hours after the remote corrected
+    it, and intent:non-goal-paperwork repeated it. A decision node that records a
+    rule nobody follows is worse than no node, because it is cited as authority.
+    Grep the strata for a rule before writing the rule.
+  date: 2026-12-15
+  stamped_by: phone:casey:t:chassis-close
+
+- id: evo:l5-rotate-dont-rewrite
+  kind: lesson
+  stratum: evolution
+  name: Fix a count at the schema, not by rewriting history
+  status: active
+  confidence: verified
+  why: intent:constraint-append-only
+  lesson: >
+    Four archive segments declared themselves part of a three-segment set. The
+    obvious repair was four whole-file rewrites of an append-only register, which
+    is four destructive acts to fix a comment. Instead: the total is removed from
+    the segment header template and lives only in an index file that is cheap to
+    regenerate. A stale derived value inside an immutable record is a schema bug,
+    and schema bugs are closed where they are generated.
+  date: 2026-12-15
+  stamped_by: phone:casey:t:chassis-close
