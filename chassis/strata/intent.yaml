@@ -42,10 +42,16 @@
   confidence: verified
   why: intent:purpose
   detail: >
-    Humans do not clock in. Agents do not write prose. One line per task or the
-    log becomes noise and stops being read, which kills the whole repo.
-  stamped_by: phone:casey:t:hub-restructure
+    Humans do not clock in. Agents do not write prose. One short line per
+    meaningful ACTION, tagged with the task id (see evo:d5-per-action), or the log
+    becomes noise and stops being read, which kills the whole repo. This node
+    previously said "one line per task"; that rule was superseded on 2026-12-15
+    because it could not be followed and could not answer "what did this touch".
+  stamped_by: phone:casey:t:chassis-close
   observed_at: 2026-12-15
+  relations:
+    - type: references
+      to: evo:d5-per-action
 
 - id: intent:constraint-append-only
   kind: constraint
