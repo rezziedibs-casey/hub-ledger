@@ -1,15 +1,25 @@
 agent: casey
 surface: phone
 state: working
-updated: 2026-12-15T14:46:00Z
-holds: []
+updated: 2026-12-15T23:59Z
+holds:
+  - tid: t:chassis-close
+    repo: hub-ledger
+    task: >
+      Close the six steps left open by t:sync-drift. Append the sync-drift node
+      changes to chassis/events.log (the log still ends at 10:57Z, so four hours
+      of node history is missing). Add D5 superseding evo:d2-per-task, which
+      still records a granularity rule the remote corrected at 10:07Z. Add the
+      lesson node for a planned timestamp written into an observed field. Delete
+      workspace/github/SEED.md, the Dec-14 draft that still says THREE hub repos,
+      names hub-work as live, lists TEN laws with one not a law, and carries no
+      write or delete safety.
+    since: 2026-12-15T23:59Z
 notes: >
   This file is the CLAIM register: present tense, mutable, written before work.
   It is a lock, not a diary. History belongs in events/ — if you find yourself
   narrating past tasks here, that is a second home for a fact that already has one
   (L1), and this file grows past a safe rewrite while doing it.
-
-  Idle now. Nothing held.
 
   Standing facts worth keeping here because they change what an agent should do
   next, rather than what happened:
@@ -26,3 +36,5 @@ notes: >
     hub-conventions/AGENTS.md, Write safety and Delete safety.
   - Nothing should sit in waiting-review or carry blocked_on for more than a day.
     That is a dead task, not a paused one.
+  - A superseded rule left in a decision node is the same bug as a dead name in a
+    seed. Grep the strata for the rule you are about to write before you write it.
