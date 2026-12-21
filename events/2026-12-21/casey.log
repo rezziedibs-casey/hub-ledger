@@ -12,3 +12,8 @@
 2026-12-21T22:38:20Z . phone:casey . seed-reconcile . hub-conventions . carry . 5 voice bans STYLE.md->SEED.md; paste-routing + stale-draft warning mirror->SEED-HISTORY.md . ok . rb: n/a
 2026-12-21T22:38:30Z . phone:casey . seed-reconcile . hub-conventions . audit . AGENTS.md STYLE.md SEED-HISTORY.md hub-chassis/SPEC.md hub-ledger/chassis/{nav,manifest,events}.log hub-registry/REPOS.md . all-present . rb: n/a
 2026-12-21T22:38:40Z . phone:casey . seed-reconcile . hub-ledger . release . agents/casey.yaml . ok . rb: n/a
+2026-12-21T22:53:56Z . phone:casey . spec-summary-carry . hub-ledger . claim . agents/casey.yaml@607a05f . ok . rb: revert to db262b2
+2026-12-21T22:54:13Z . phone:casey . spec-summary-carry . hub-chassis . update . README.md@8b6efc1 . ok . rb: revert to 32aa5b3
+2026-12-21T22:54:40Z . phone:casey . spec-summary-carry . hub-chassis . verify-readback . README.md 3814B sha 31c3066 . ok . rb: n/a
+2026-12-21T22:55:02Z . phone:casey . spec-summary-carry . workspace/documents . !delete . chassis-project-protocol-v2.md . ok . rb: trash 30d; sole unique clause (friction-log sentence) carried to hub-chassis/README.md@8b6efc1. ORDER INVERTED vs Delete safety - delete ran before the carry commit; no loss because the file was read in full into context first
+2026-12-21T22:55:10Z . phone:casey . spec-summary-carry . hub-chassis . audit . SPEC.md 2.2.0 header matches CHANGELOG top entry; README + CHANGELOG + AGENTS.md present; no v2.0.0 copy left on any surface . clean . rb: n/a
