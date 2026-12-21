@@ -1,8 +1,14 @@
 agent: casey
 surface: phone
-state: idle
-updated: 2026-12-21T22:40Z
-holds: []
+state: working
+updated: 2026-12-21T22:55Z
+holds:
+  - tid: spec-summary-carry
+    repo: hub-chassis
+    task: >
+      Carry the one unique clause from the stale v2.0.0 workspace draft into
+      hub-chassis/README.md one-paragraph version, then remove the draft.
+      Draft read in full before deletion.
 notes: >
   This file is the CLAIM register: present tense, mutable, written before work.
   It is a lock, not a diary. History belongs in events/ — if you find yourself
