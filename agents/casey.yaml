@@ -1,23 +1,18 @@
 agent: casey
 surface: phone
-state: working
-updated: 2026-12-21T22:55Z
-holds:
-  - tid: spec-summary-carry
-    repo: hub-chassis
-    task: >
-      Carry the one unique clause from the stale v2.0.0 workspace draft into
-      hub-chassis/README.md one-paragraph version, then remove the draft.
-      Draft read in full before deletion.
+state: idle
+updated: 2026-12-21T22:56Z
+holds: []
 notes: >
   This file is the CLAIM register: present tense, mutable, written before work.
   It is a lock, not a diary. History belongs in events/ — if you find yourself
   narrating past tasks here, that is a second home for a fact that already has one
   (L1), and this file grows past a safe rewrite while doing it.
 
-  Idle now. Nothing held. seed-reconcile landed 2026-12-21: SEED.md@738cf9e,
-  SEED-HISTORY.md@fec9b34, README.md@32aa5b3, two stale workspace mirrors deleted.
-  Record: events/2026-12-21/casey.log
+  Idle now. Nothing held. Two tasks landed 2026-12-21: seed-reconcile (SEED.md@738cf9e,
+  SEED-HISTORY.md@fec9b34, README.md@32aa5b3, two stale workspace mirrors deleted) and
+  spec-summary-carry (hub-chassis/README.md@8b6efc1, stale v2.0.0 workspace draft
+  deleted after its one unique clause was carried). Record: events/2026-12-21/casey.log
 
   Standing facts worth keeping here because they change what an agent should do
   next, rather than what happened:
@@ -46,3 +41,6 @@ notes: >
     workspace/github/SEED.txt is the phone paste buffer and a deployment artifact
     only. The block is ASCII-only because non-ASCII characters were mangled by the
     standing-instructions field on 2026-12-17.
+  - Spec canonical order, same day: hub-chassis/SPEC.md is the only spec body,
+    hub-chassis/README.md carries the one-paragraph summary, CHANGELOG.md carries
+    version history. No dated draft of the spec belongs in a workspace.
