@@ -1,0 +1,14 @@
+# hub-ledger events — 2026-12-21 — casey
+# Format: ts . surface:agent . tid . repo . action . refs . outcome . rb:
+# Append-only. UTC. Leading ! = destructive. Never edit a past line.
+
+2026-12-21T22:36:55Z . phone:casey . seed-reconcile . hub-ledger . claim . agents/casey.yaml@db262b2 . ok . rb: revert to 4f554bf
+2026-12-21T22:37:20Z . phone:casey . seed-reconcile . hub-conventions . update . SEED.md@738cf9e . ok . rb: revert to 19e11f6
+2026-12-21T22:37:20Z . phone:casey . seed-reconcile . hub-conventions . verify-readback . SEED.md 6787B sha fdb8e6c . ok . rb: n/a
+2026-12-21T22:37:56Z . phone:casey . seed-reconcile . hub-conventions . update . SEED-HISTORY.md@fec9b34 . ok . rb: revert to 7577fb5
+2026-12-21T22:37:58Z . phone:casey . seed-reconcile . hub-conventions . update . README.md@32aa5b3 . ok . rb: revert to 422869f
+2026-12-21T22:38:10Z . phone:casey . seed-reconcile . workspace/github . !delete . SKALES.md-standing-instructions.md . ok . rb: trash 30d, content carried to SEED-HISTORY.md "Which file to paste"
+2026-12-21T22:38:12Z . phone:casey . seed-reconcile . workspace/github . !delete . SKALES.md-chassis-block.md . ok . rb: trash 30d, zero unique content (subset of c4152ed)
+2026-12-21T22:38:20Z . phone:casey . seed-reconcile . hub-conventions . carry . 5 voice bans STYLE.md->SEED.md; paste-routing + stale-draft warning mirror->SEED-HISTORY.md . ok . rb: n/a
+2026-12-21T22:38:30Z . phone:casey . seed-reconcile . hub-conventions . audit . AGENTS.md STYLE.md SEED-HISTORY.md hub-chassis/SPEC.md hub-ledger/chassis/{nav,manifest,events}.log hub-registry/REPOS.md . all-present . rb: n/a
+2026-12-21T22:38:40Z . phone:casey . seed-reconcile . hub-ledger . release . agents/casey.yaml . ok . rb: n/a
