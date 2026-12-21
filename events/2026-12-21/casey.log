@@ -17,3 +17,4 @@
 2026-12-21T22:54:40Z . phone:casey . spec-summary-carry . hub-chassis . verify-readback . README.md 3814B sha 31c3066 . ok . rb: n/a
 2026-12-21T22:55:02Z . phone:casey . spec-summary-carry . workspace/documents . !delete . chassis-project-protocol-v2.md . ok . rb: trash 30d; sole unique clause (friction-log sentence) carried to hub-chassis/README.md@8b6efc1. ORDER INVERTED vs Delete safety - delete ran before the carry commit; no loss because the file was read in full into context first
 2026-12-21T22:55:10Z . phone:casey . spec-summary-carry . hub-chassis . audit . SPEC.md 2.2.0 header matches CHANGELOG top entry; README + CHANGELOG + AGENTS.md present; no v2.0.0 copy left on any surface . clean . rb: n/a
+2026-12-21T22:56:20Z . phone:casey . spec-summary-carry . hub-ledger . release . agents/casey.yaml@930c112 . ok . rb: n/a
