@@ -1,21 +1,17 @@
 agent: casey
 surface: phone
-state: active
-updated: 2026-12-21T22:00Z
-holds:
-  - repo: hub-conventions
-    branch: main
-    task: seed-reconcile
-    note: SEED.md to match live instructions; wrapper prose moves to SEED-HISTORY.md
-  - repo: workspace/github (phone)
-    branch: n/a
-    task: seed-reconcile
-    note: deleting two superseded SEED mirrors after carrying unique lines
+state: idle
+updated: 2026-12-21T22:40Z
+holds: []
 notes: >
   This file is the CLAIM register: present tense, mutable, written before work.
   It is a lock, not a diary. History belongs in events/ — if you find yourself
   narrating past tasks here, that is a second home for a fact that already has one
   (L1), and this file grows past a safe rewrite while doing it.
+
+  Idle now. Nothing held. seed-reconcile landed 2026-12-21: SEED.md@738cf9e,
+  SEED-HISTORY.md@fec9b34, README.md@32aa5b3, two stale workspace mirrors deleted.
+  Record: events/2026-12-21/casey.log
 
   Standing facts worth keeping here because they change what an agent should do
   next, rather than what happened:
@@ -39,6 +35,8 @@ notes: >
     report a count from the head alone.
   - Nothing should sit in waiting-review or carry blocked_on for more than a day.
     That is a dead task, not a paused one.
-  - Canonical order for the seed: the LIVE standing instructions on a surface are
-    the deployment, hub-conventions/SEED.md is the source. If they disagree, the
-    source is stale until proven otherwise by STYLE.md, which holds the full bans.
+  - Seed canonical order, decided 2026-12-21: STYLE.md holds the full voice rules,
+    hub-conventions/SEED.md is the short form and must never fall behind it,
+    workspace/github/SEED.txt is the phone paste buffer and a deployment artifact
+    only. The block is ASCII-only because non-ASCII characters were mangled by the
+    standing-instructions field on 2026-12-17.
