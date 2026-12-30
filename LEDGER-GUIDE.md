@@ -29,7 +29,7 @@ previous copy of RECENT.md. A carried-over source list is a statement about stat
 produced without checking state, which is the one error class this register exists
 to catch.
 
-Verified inventory as of 2026-12-30, six date directories:
+Verified inventory as of 2026-12-30, six date directories, and 2026-12-30 is now rotated into two archive segments:
 
 | dir | event lines | in a 48h window on 12-30? |
 |---|---|---|
@@ -39,10 +39,14 @@ Verified inventory as of 2026-12-30, six date directories:
 | `2026-12-16/casey.log` | 11 | no |
 | `2026-12-17/casey.log` | 5 | no |
 | `2026-12-21/casey.log` | 16 | no |
-| `2026-12-30/casey.log` | 30 | **yes, all** |
+| `2026-12-30/archive/casey-01.log` | 20 | **yes** |
+| `2026-12-30/archive/casey-02.log` | 10 | **yes** |
+| `2026-12-30/casey.log` (head) | 12 | **yes** |
 
-Total on disk: **121**. The 12-14→12-16 body plus 12-17 and 12-21 sit outside every
+Total on disk: **132**. The 12-14→12-16 body plus 12-17 and 12-21 sit outside every
 recent window, which is exactly why an unlinked projection kept asserting 70.
+Per-date counts live in that date's `archive/INDEX.md`, not in this table; this
+table is a snapshot taken 2026-12-30T23:43Z and is expected to drift.
 
 ## The failure class this register exists to show
 
@@ -83,6 +87,13 @@ a real commit SHA while HEAD never moved. Treat ~3.5KB as the safe send for a si
 file from this surface, and verify the **tail** of the file, not just its size: a
 write that lands complete at the wrong length is a different failure from one that
 lands truncated, and only the tail distinguishes them.
+
+**Destructive writes to the register are always logged; a routine refresh is
+not.** The manifest excludes "RECENT.md regeneration commits" so the summary
+cannot chase its own tail. On 2026-12-30 the split pass logged its own
+`!overwrite` of RECENT.md, which reads as a violation until you separate the
+two acts: changing the file's structure is repo work and needs a line, while
+recounting lines into an unchanged structure is a projection and does not.
 
 ## Closed: the "of 3" archive headers
 
