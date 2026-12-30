@@ -12,13 +12,4 @@
 2026-12-30T22:05:00Z . phone:casey . package-head-pandit . qw-head-pandit . push . 09414d9 06 . ok . rb: n/a
 2026-12-30T22:07:54Z . phone:casey . package-head-pandit . qw-head-pandit . chassis-bootstrap . b97e3ca nav manifest 3 strata events.log . ok . rb: n/a
 2026-12-30T22:07:56Z . phone:casey . package-head-pandit . qw-head-pandit . update . 61e090a README placeholder replaced . ok . rb: revert to b97e3ca
-2026-12-30T22:09:13Z . phone:casey . package-head-pandit . qw-head-pandit . chassis-write . a689c09 verification stratum part 1 . ok . rb: revert to 61e090a
-2026-12-30T22:10:11Z . phone:casey . package-head-pandit . qw-head-pandit . chassis-write . a110a81 verification stratum part 2, incl. 2 findings rejected as own errors . ok . rb: revert to a689c09
-2026-12-30T22:10:30Z . phone:casey . package-head-pandit . qw-head-pandit . verify-readback . 8 files byte-matched live tree: SKILL 11861, 00 7459, 01 6817, 02 6512, 03 7782, 04 8379, 05 11814, 06 10590 . ok . rb: n/a
-2026-12-30T22:26:00Z . phone:casey . package-head-pandit . qw-head-pandit . install-attempt-1 . install_agent_skill . failed:SKILL_FETCH_UNREACHABLE . rb: retry
-2026-12-30T22:31:00Z . phone:casey . package-head-pandit . phone/skills . install . head-pandit (retry, succeeded) . ok . rb: uninstall
-2026-12-30T22:30:36Z . phone:casey . package-head-pandit . workspace/qualliewood . update . manifest.json rows 60 61 63 65 66 resized, skills 106356->108432, grand 2206620->2208696 . ok . rb: trash 30d
-2026-12-30T22:30:54Z . phone:casey . package-head-pandit . workspace/qualliewood . update . MANIFEST.md §6 + totals + cross-check, same figures . ok . rb: trash 30d
-2026-12-30T22:32:00Z . phone:casey . package-head-pandit . workspace/qualliewood . verify-readback . manifest.json 43631B, MANIFEST.md 31922B, grep confirms all 12 json + 8 md edits landed . ok . rb: n/a
-2026-12-30T22:33:00Z . phone:casey . package-head-pandit . hub-registry . update . REPOS.md +qw-head-pandit row . ok . rb: revert to e38438a
-2026-12-30T22:33:30Z . phone:casey . package-head-pandit . hub-ledger . release . agents/casey.yaml . ok . rb: n/a
+2026-12-30T22:09:13
