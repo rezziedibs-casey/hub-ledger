@@ -31,3 +31,4 @@
 2026-12-30T23:11:30Z . phone:casey . reclass-head-pandit . workspace/qualliewood . update . MANIFEST.md -373c and manifest.json -21c, head-pandit per-file sizes dropped, one home kept in the skill chassis . ok . rb: trash 30d
 !2026-12-30T23:12:59Z . phone:casey . reclass-head-pandit . hub-ledger . !overwrite . events/2026-12-30/casey.log 3534->1860 . self-inflicted truncation, my own write cut off mid-content, the API committed what arrived and reported success . rb: blob 5d99c4f
 2026-12-30T23:16:00Z . phone:casey . reclass-head-pandit . hub-ledger . restore+append . this file, 20 prior lines recovered byte-identical from blob 5d99c4f, 9 lines added . ok . rb: revert to 4c74505
+2026-12-30T23:18:00Z . phone:casey . reclass-head-pandit . hub-ledger . release . agents/casey.yaml . ok . rb: n/a
