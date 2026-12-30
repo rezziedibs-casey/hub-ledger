@@ -2,7 +2,7 @@
 pinned_spec: hub-chassis@2.2.0
 created: 2026-12-15
 stamped_by: phone:casey:t:hub-restructure
-updated: 2026-12-15T13:45Z · phone:casey:t:error-audit
+updated: 2026-12-30T23:40Z · phone:casey:ledger-split
 
 # Three strata earned. Six would have been theatre: this repo has no code, no
 # deploy target and no users beyond the agents writing into it.
@@ -63,8 +63,8 @@ reconcile:
     - any register above 8KB must have been rotated, else flag UNWRITABLE
 
 write_budget:
-  max_bytes_per_write: 6000
-  rotate_append_only_at: 8000
+  max_bytes_per_write: 3500
+  rotate_append_only_at: 5000
   verify: read back after every whole-file write and compare the tail
   why: >
     Added 2026-12-15 after two whole-file writes were silently truncated by the
@@ -72,6 +72,14 @@ write_budget:
     with a real SHA, so the write response cannot be used as evidence of
     completeness. This API has no append, so an oversized append-only register is
     un-writable except destructively — hence rotation rather than hope.
+
+  measured: >
+    6000 was an assumption. On 2026-12-30 four writes from phone:casey truncated
+    between 3.0 and 4.5 KB, and two returned a real commit SHA while HEAD never
+    moved. 3500 is a measurement, not a guess. Verify the tail of the read-back,
+    not only its size: a complete file at the wrong length and a truncated file
+    at the right length are different failures, and only the tail distinguishes
+    them. When an append would push a register past this ceiling, rotate it.
 
 exclusions:
   # Regenerating RECENT.md is NOT an event. It is a projection over the log, not
