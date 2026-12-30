@@ -43,7 +43,7 @@ Verified inventory as of 2026-12-30, six date directories, and 2026-12-30 is now
 | `2026-12-30/archive/casey-02.log` | 10 | **yes** |
 | `2026-12-30/casey.log` (head) | 12 | **yes** |
 
-Total on disk: **132**. The 12-14→12-16 body plus 12-17 and 12-21 sit outside every
+Total on disk: **133**. The 12-14→12-16 body plus 12-17 and 12-21 sit outside every
 recent window, which is exactly why an unlinked projection kept asserting 70.
 Per-date counts live in that date's `archive/INDEX.md`, not in this table; this
 table is a snapshot taken 2026-12-30T23:43Z and is expected to drift.
