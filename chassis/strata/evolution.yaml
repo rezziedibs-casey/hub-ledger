@@ -180,3 +180,67 @@
     and schema bugs are closed where they are generated.
   date: 2026-12-15
   stamped_by: phone:casey:t:chassis-close
+
+- id: evo:d6-two-cadences
+  kind: decision
+  stratum: evolution
+  name: D6 — a derived file is sized by its regeneration cost, not its content
+  status: active
+  confidence: verified
+  why: intent:purpose
+  decision: >
+    Split RECENT.md into a thin 48-hour projection and a durable LEDGER-GUIDE.md.
+    A file that is expensive to regenerate will always be stale, so the fix is to
+    make regeneration cheap rather than to run it more often.
+  consequence: >
+    RECENT.md went 14 days stale because a faithful rewrite meant reproducing the
+    whole permanent narrative, and long writes truncate. Two files, two cadences,
+    one home each (L1). Cost: a reader now opens two files instead of one.
+  date: 2026-12-30
+  decided_by: phone:casey:ledger-split
+  ratified_by: sire
+  stamped_by: phone:casey:ledger-split
+  relations:
+    - type: realizes
+      to: evo:l5-rotate-dont-rewrite
+
+- id: evo:l6-enumerate-from-listing
+  kind: lesson
+  stratum: evolution
+  name: Correct arithmetic over an unverified input list is still wrong
+  status: active
+  confidence: verified
+  why: intent:purpose
+  lesson: >
+    RECENT.md summed seven log files to 70 and every figure was right for the files
+    it named. Two more registers existed, 2026-12-17 and 2026-12-21, and no
+    projection had ever counted them, because each regeneration carried the previous
+    copy's source list instead of listing events/. Law 11 in its plainest form: the
+    maths was never the risk. Enumerate from a listing taken in the same turn, and
+    grep the leading timestamp rather than a field separator — 2026-12-17 uses a
+    middle dot and minute precision, so a grep built from the 12-30 header misses it
+    entirely.
+  date: 2026-12-30
+  stamped_by: phone:casey:ledger-split
+
+- id: evo:l7-ceiling-is-per-context
+  kind: lesson
+  stratum: evolution
+  name: The write ceiling belongs to the context, not to the API
+  status: active
+  confidence: verified
+  why: intent:constraint-append-only
+  lesson: >
+    On 2026-12-30 phone:casey truncated four writes between 3.0 and 4.5 KB, two of
+    them returning a real commit SHA while HEAD never moved. The same session
+    delegated the same class of write to a fresh child context and 6335 B landed
+    complete, twice. So the ceiling is the remaining output budget of the context
+    doing the write, and lowering max_bytes_per_write treats the symptom. The
+    mitigation that works: hand a large whole-file write to a fresh context, then
+    read back and check the TAIL. Byte count alone cannot separate a complete file
+    at the wrong length from a truncated one at the right length.
+  date: 2026-12-30
+  stamped_by: phone:casey:ledger-split
+  relations:
+    - type: refines
+      to: manifest:write-budget
