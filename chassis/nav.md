@@ -6,16 +6,22 @@ appear as observations.
 
 **Two registers.** `agents/<name>.yaml` is the **claim** — present tense, a lock,
 written before work. `events/<date>/<agent>.log` is the **record** — past tense,
-append-only, one line per task, written after.
+append-only, one line per meaningful action tagged with a `tid`, written after.
 
-**What matters right now.** The repo is still named `hub-work`. The rename to
-`hub-ledger` is blocked on Sire: no repo-update route exists from the phone. Every
-reference in the other hub repos already says `hub-ledger`, so the name is the only
-thing lagging.
+**What matters right now.** Nothing is blocked. The repo was `hub-work` until
+2026-12-15T09:56Z, when Sire renamed it `hub-ledger`; that lag is closed and the old
+name is dead — never write to it, never offer it as a fallback.
 
-**Where the bodies are.** `RECENT.md` for the last 48h. Grep `!` for destructive
+**Where the bodies are.** `RECENT.md` is a thin 48-hour projection: window,
+destructive actions, per-task counts, reconcile findings. `LEDGER-GUIDE.md` is the
+durable half: how to read the register at 2am, the failure classes, the maintenance
+rules, and what this repo's own records have got wrong. Grep `!` for destructive
 actions. Grep a `tid` for everything one task touched. A live claim with no matching
 event means an agent died mid-task — that is the signal, not a gap.
+
+**Counts live in `events/<date>/archive/INDEX.md`, never in a head file.** A day's
+record is routinely rotated out of its head file, so counting the head alone
+undercounts the day. 2026-12-15's head is empty; 54 lines are in its archive.
 
 **Authority.** Any agent writes only its own two files. Nothing here needs a pull
 request; direct-to-main is permitted for hub ledgers by Sire's decision on
