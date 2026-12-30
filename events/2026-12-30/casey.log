@@ -1,34 +1,18 @@
-# hub-ledger events — 2026-12-30 — casey
+# hub-ledger events — 2026-12-30 — casey — HEAD
+# 23:37Z onward. Lines 21:48:05Z..22:33:30Z are in archive/casey-01.log (20,
+# package-head-pandit); 23:04:00Z..23:18:00Z in archive/casey-02.log (10,
+# reclass-head-pandit). Counted in archive/INDEX.md, not here.
 # Format: ts . surface:agent . tid . repo . action . refs . outcome . rb:
 # Append-only. UTC. Leading ! = destructive. Never edit a past line.
 
-2026-12-30T21:55:00Z . phone:casey . package-head-pandit . hub-ledger . claim . agents/casey.yaml@108deca . ok . rb: revert to prior
-2026-12-30T21:50:40Z . phone:casey . package-head-pandit . workspace/skills/head-pandit . patch . reference/00-INDEX.md 6928->7459 . ok . rb: trash 30d
-2026-12-30T21:52:16Z . phone:casey . package-head-pandit . workspace/skills/head-pandit . patch . reference/01 6641->6817 (moolatrikona left flagged, not changed) . ok . rb: trash 30d
-2026-12-30T21:51:41Z . phone:casey . package-head-pandit . workspace/skills/head-pandit . patch . reference/03 7615->7782 (Upapada Pisces-4 -> Scorpio; arudha rule counts from lord, not from S) . ok . rb: trash 30d
-2026-12-30T21:48:05Z . phone:casey . package-head-pandit . workspace/skills/head-pandit . patch . reference/05 11545->11814 (Rigel 78.10->76.85; 249 = prashna scale, not 243+6) . ok . rb: trash 30d
-2026-12-30T21:51:41Z . phone:casey . package-head-pandit . workspace/skills/head-pandit . patch . reference/06 9657->10590 (sub sequence rotates to star lord; Rohini span 10d00-23d20 Ta; example unified Saturn/Venus) . ok . rb: trash 30d
-2026-12-30T22:04:49Z . phone:casey . package-head-pandit . qw-head-pandit . create-repo+push . b9a92af 05 . ok . rb: n/a
-2026-12-30T22:05:00Z . phone:casey . package-head-pandit . qw-head-pandit . push . 09414d9 06 . ok . rb: n/a
-2026-12-30T22:07:54Z . phone:casey . package-head-pandit . qw-head-pandit . chassis-bootstrap . b97e3ca nav manifest 3 strata events.log . ok . rb: n/a
-2026-12-30T22:07:56Z . phone:casey . package-head-pandit . qw-head-pandit . update . 61e090a README placeholder replaced . ok . rb: revert to b97e3ca
-2026-12-30T22:09:13Z . phone:casey . package-head-pandit . qw-head-pandit . chassis-write . a689c09 verification stratum part 1 . ok . rb: revert to 61e090a
-2026-12-30T22:10:11Z . phone:casey . package-head-pandit . qw-head-pandit . chassis-write . a110a81 verification stratum part 2, incl. 2 findings rejected as own errors . ok . rb: revert to a689c09
-2026-12-30T22:10:30Z . phone:casey . package-head-pandit . qw-head-pandit . verify-readback . 8 files byte-matched live tree: SKILL 11861, 00 7459, 01 6817, 02 6512, 03 7782, 04 8379, 05 11814, 06 10590 . ok . rb: n/a
-2026-12-30T22:26:00Z . phone:casey . package-head-pandit . qw-head-pandit . install-attempt-1 . install_agent_skill . failed:SKILL_FETCH_UNREACHABLE . rb: retry
-2026-12-30T22:31:00Z . phone:casey . package-head-pandit . phone/skills . install . head-pandit (retry, succeeded) . ok . rb: uninstall
-2026-12-30T22:30:36Z . phone:casey . package-head-pandit . workspace/qualliewood . update . manifest.json rows 60 61 63 65 66 resized, skills 106356->108432, grand 2206620->2208696 . ok . rb: trash 30d
-2026-12-30T22:30:54Z . phone:casey . package-head-pandit . workspace/qualliewood . update . MANIFEST.md §6 + totals + cross-check, same figures . ok . rb: trash 30d
-2026-12-30T22:32:00Z . phone:casey . package-head-pandit . workspace/qualliewood . verify-readback . manifest.json 43631B, MANIFEST.md 31922B, grep confirms all 12 json + 8 md edits landed . ok . rb: n/a
-2026-12-30T22:33:00Z . phone:casey . package-head-pandit . hub-registry . update . REPOS.md +qw-head-pandit row . ok . rb: revert to e38438a
-2026-12-30T22:33:30Z . phone:casey . package-head-pandit . hub-ledger . release . agents/casey.yaml . ok . rb: n/a
-2026-12-30T23:05:00Z . phone:casey . reclass-head-pandit . hub-ledger . claim . agents/casey.yaml@0b80440 . ok . rb: revert to prior
-2026-12-30T23:04:00Z . phone:casey . reclass-head-pandit . hub-registry . update . REPOS.md@35ab04f Domain qualliewood->general skill, rule 8 added, skill- prefix reserved . ok . rb: revert to 35ab04f^
-2026-12-30T23:04:30Z . phone:casey . reclass-head-pandit . qw-head-pandit . update . chassis/nav.md@bb10590 pending-rename claim deleted, repo name stays qw-head-pandit . ok . rb: revert to bb10590^
-2026-12-30T23:05:30Z . phone:casey . reclass-head-pandit . workspace/qualliewood . update . manifest.json + MANIFEST.md canonical address corrected, phantom skill-head-pandit removed . ok . rb: trash 30d
-2026-12-30T23:09:36Z . phone:casey . reclass-head-pandit . qw-head-pandit . chassis-write . strata/intent.yaml@6af50ad 3456B, remote copy had ended on a bare stamped_by and did not parse . ok . rb: revert to 9ee4a8f
-2026-12-30T23:10:03Z . phone:casey . reclass-head-pandit . qw-head-pandit . chassis-write . events.log@26fe2cd 2895B, 4 new lines . ok . rb: revert to 22881fd
-2026-12-30T23:11:30Z . phone:casey . reclass-head-pandit . workspace/qualliewood . update . MANIFEST.md -373c and manifest.json -21c, head-pandit per-file sizes dropped, one home kept in the skill chassis . ok . rb: trash 30d
-!2026-12-30T23:12:59Z . phone:casey . reclass-head-pandit . hub-ledger . !overwrite . events/2026-12-30/casey.log 3534->1860 . self-inflicted truncation, my own write cut off mid-content, the API committed what arrived and reported success . rb: blob 5d99c4f
-2026-12-30T23:16:00Z . phone:casey . reclass-head-pandit . hub-ledger . restore+append . this file, 20 prior lines recovered byte-identical from blob 5d99c4f, 9 lines added . ok . rb: revert to 4c74505
-2026-12-30T23:18:00Z . phone:casey . reclass-head-pandit . hub-ledger . release . agents/casey.yaml . ok . rb: n/a
+2026-12-30T23:37:00Z . phone:casey . ledger-split . hub-ledger . claim . agents/casey.yaml@ab21253 . ok . rb: revert to prior
+2026-12-30T23:35:09Z . phone:casey . ledger-split . hub-ledger . create . LEDGER-GUIDE.md 5565B@08ff582 durable narrative moved out of RECENT.md . ok . rb: delete-file
+2026-12-30T23:35:35Z . phone:casey . ledger-split . hub-ledger . !overwrite . RECENT.md a5b0638->49fc479 3010B, watermark 12-16->12-30T23:18Z, sources re-enumerated from a listing . ok . rb: revert a5b0638
+2026-12-30T23:37:02Z . phone:casey . ledger-split . hub-ledger . !archive . events/2026-12-30/casey-01.log, 20 lines moved whole from head blob d25358f@b123971 . ok . rb: delete-file
+2026-12-30T23:38:23Z . phone:casey . ledger-split . hub-ledger . !archive . events/2026-12-30/casey-02.log, 10 lines moved whole@0461ca0 . ok . rb: delete-file
+2026-12-30T23:40:28Z . phone:casey . ledger-split . hub-ledger . update . chassis/manifest.yaml@848ba29 write_budget 6000->3500, rotate 8000->5000, measured block added, run via subagent because the file is over my own ceiling . ok . rb: revert c184e48
+2026-12-30T23:41:08Z . phone:casey . ledger-split . hub-ledger . create . events/2026-12-30/archive/INDEX.md 747B@59c8b6f authoritative count for the date . ok . rb: delete-file
+2026-12-30T23:41:28Z . phone:casey . ledger-split . hub-ledger . !overwrite . events/README.md 478ecd1->99dd7bf 3294B, separator drift + measured rotation size@820dd04 . ok . rb: revert 478ecd1
+2026-12-30T23:42:00Z . phone:casey . ledger-split . hub-ledger . audit . LOCK SKIPPED, recorded not hidden: LEDGER-GUIDE.md (23:35:09Z) and RECENT.md (23:35:35Z) were written before the claim landed at 23:37:00Z, so the hub carried two events with no claim for ~2 minutes. Third recurrence of this shape (12-15 00:43Z, 12-30 23:04Z, now). Cause is stable: reading and deciding does not feel like work starting, so there is no obvious moment to clock in. The rule already exists in 2026-12-17: clock in when you decide to act, not when you first write. . finding . rb: n/a
+2026-12-30T23:42:30Z . phone:casey . ledger-split . hub-ledger . audit . 12-17 and 12-21 registers found uncounted by every prior projection; 12-17 uses . and minute precision, so a grep from the 12-30 header misses it entirely . finding . rb: n/a
+2026-12-30T23:43:00Z . phone:casey . ledger-split . hub-ledger . verify-readback . LEDGER-GUIDE 5565 tail ok, RECENT 3010 tail ok, manifest 3956 tail ok, casey-01 3718, casey-02 2431, INDEX 747, README 3294 . ok . rb: n/a
