@@ -1,8 +1,8 @@
 agent: casey
 surface: phone
-state: working
-updated: 2026-12-30T23:12Z
-holds: [hub-ledger, hub-registry, qw-head-pandit, workspace/qualliewood]
+state: idle
+updated: 2026-12-30T23:18Z
+holds: []
 notes: >
   This file is the CLAIM register: present tense, mutable, written before work.
   It is a lock, not a diary. History belongs in events/ — if you find yourself
