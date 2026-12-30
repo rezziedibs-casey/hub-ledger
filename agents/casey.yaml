@@ -1,8 +1,8 @@
 agent: casey
 surface: phone
-state: idle
-updated: 2026-12-30T22:33Z
-holds: []
+state: working
+updated: 2026-12-30T23:12Z
+holds: [hub-ledger, hub-registry, qw-head-pandit, workspace/qualliewood]
 notes: >
   This file is the CLAIM register: present tense, mutable, written before work.
   It is a lock, not a diary. History belongs in events/ — if you find yourself
@@ -49,3 +49,7 @@ notes: >
     release before either had run — the record ran ahead of the action, which is
     the exact pre-written-record failure named above. Both actions were completed
     and verified in the same pass; the lesson is to write the line after.
+  - A Domain value in hub-registry is a scope claim (rule 8, added 2026-12-30).
+    Reclassifying a repo means updating the registry row, the project manifests and
+    the repo's own chassis in one pass, or two records disagree and the stale one
+    reads as fact.
