@@ -1,64 +1,44 @@
 agent: casey
 surface: phone
-state: active
-updated: 2026-12-30T23:42Z
-holds:
-  - tid: ledger-split
-    since: 2026-12-30T23:42Z
-    repo: hub-ledger
-    doing: rotate 2026-12-30 register, log the split pass, lower write_budget to observed ceiling
+state: idle
+updated: 2026-12-30T23:45Z
+holds: []
 notes: >
   This file is the CLAIM register: present tense, mutable, written before work.
-  It is a lock, not a diary. History belongs in events/ — if you find yourself
-  narrating past tasks here, that is a second home for a fact that already has one
-  (L1), and this file grows past a safe rewrite while doing it.
+  It is a lock, not a diary. History belongs in events/, standing rules belong in
+  hub-conventions, and the ledger's failure classes belong in LEDGER-GUIDE.md. If a
+  note here duplicates one of those, it is a second home and it will drift (L1).
+  Slimmed from 4044 B to this on 2026-12-30 at the ledger-split pass; every line
+  dropped was verified present in LEDGER-GUIDE.md first, and the file is now inside
+  the write ceiling it is subject to.
 
-  Standing facts worth keeping here because they change what an agent should do
-  next, rather than what happened:
+  Standing facts that change what to do next, not what happened:
 
   - Direct-to-main is authorised on hub-* ledgers only (Sire, 2026-12-14). Project
     repos keep protected main, agent/<name>/<task> branches and PRs.
-  - hub-work is a dead name. It was renamed hub-ledger on 2026-12-15. Never write
-    to it, never recreate it, never offer it as a fallback.
+  - hub-work is a dead name. Renamed hub-ledger 2026-12-15. Never write to it, never
+    recreate it, never offer it as a fallback.
   - hub-scratch is reserved and does not exist yet. Create on first real need.
-  - The failure class this account has actually produced is silent write truncation,
-    pre-written records, and a dead rule cited as authority. Read back after every
-    whole-file write, keep one write under ~6KB, rotate an append-only register at
-    ~6-8KB, write the file then write the line, grep the strata for a rule before
-    writing the rule, and never describe a fix you have not applied. Full text:
-    hub-conventions/AGENTS.md, Write safety and Delete safety.
-  - A claim's `updated` field is a DECLARATION time. The only observed time is the
-    commit date. Two minutes of drift crossed a UTC day boundary on 2026-12-16 and
-    moved the whole record into the next directory.
-  - The day's events are NOT all in the day's head file. 2026-12-15's head is an
-    empty pointer; 54 lines are in archive/, counted in archive/INDEX.md. Never
-    report a count from the head alone.
+  - Finish before reporting (Sire, 2026-12-30). Never hand back a list of unfinished
+    steps. When one step fails, skip around it and complete the rest; hold only a
+    step that genuinely blocks the remainder. Write the line AFTER the action.
+  - Clock in when you decide to act, not when you first write. Three recurrences of
+    the lock skip (12-15, 12-30 twice) all came from reads and decisions not feeling
+    like work starting.
+  - A Domain value in hub-registry is a scope claim (registry rule 8). Reclassifying
+    a repo means the registry row, the project manifests and the repo's own chassis
+    in one pass, or two records disagree.
   - Nothing should sit in waiting-review or carry blocked_on for more than a day.
     That is a dead task, not a paused one.
-  - Seed canonical order, decided 2026-12-21: STYLE.md holds the full voice rules,
+  - Seed canonical order (2026-12-21): STYLE.md holds the full voice rules,
     hub-conventions/SEED.md is the short form and must never fall behind it,
     workspace/github/SEED.txt is the phone paste buffer and a deployment artifact
-    only. The block is ASCII-only because non-ASCII characters were mangled by the
-    standing-instructions field on 2026-12-17.
-  - Spec canonical order, same day: hub-chassis/SPEC.md is the only spec body,
-    hub-chassis/README.md carries the one-paragraph summary, CHANGELOG.md carries
-    version history. No dated draft of the spec belongs in a workspace.
-  - 05-tajika and 06-kp reference files exceed 10KB. Push them as whole files only
-    via push_files in one commit, or read back and diff the byte count; a truncated
+    only. The block is ASCII-only: non-ASCII was mangled by the standing-instructions
+    field on 2026-12-17.
+  - Spec canonical order (2026-12-21): hub-chassis/SPEC.md is the only spec body,
+    hub-chassis/README.md the one-paragraph summary, CHANGELOG.md the version
+    history. No dated draft of the spec belongs in a workspace.
+  - qw-head-pandit reference files 05 and 06 exceed 10 KB. Push whole via
+    push_files in one commit, or read back and diff the byte count; a truncated
     reference file reads as complete and is wrong.
-  - Finish before reporting (Sire, 2026-12-30). Do not hand back a list of
-    unfinished steps. When one step fails, skip around it and complete the rest;
-    hold only a step that genuinely blocks the remainder. The 2026-12-30
-    head-pandit pass wrote its own event lines for a registry update and a claim
-    release before either had run — the record ran ahead of the action, which is
-    the exact pre-written-record failure named above. Both actions were completed
-    and verified in the same pass; the lesson is to write the line after.
-  - A Domain value in hub-registry is a scope claim (rule 8, added 2026-12-30).
-    Reclassifying a repo means updating the registry row, the project manifests and
-    the repo's own chassis in one pass, or two records disagree and the stale one
-    reads as fact.
-  - The real whole-file write ceiling from this surface is ~3.5KB, not 6KB
-    (measured 2026-12-30: four truncations, two of them returning a commit SHA
-    while HEAD never moved). Verify the tail, not just the byte count. When an
-    append would push a register past the ceiling, rotate it instead of gambling
-    on the rewrite.
+  - Write ceiling and read-back discipline: see LEDGER-GUIDE.md, Fixes in force.
