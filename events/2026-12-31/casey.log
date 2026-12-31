@@ -1,0 +1,10 @@
+# hub-ledger events — 2026-12-31 — casey — HEAD
+# Opened by relocation, not by new work: two lines were written into 2026-12-30/casey.log
+# while their own timestamps read 2026-12-31T00:00:00Z. Content unchanged, moved whole.
+# Format: ts . surface:agent . tid . repo . action . refs . outcome . rb:
+# Append-only. UTC. Leading ! = destructive. Never edit a past line.
+
+2026-12-31T00:00:00Z . phone:casey . ledger-split . hub-ledger . !archive . head 5195->~1200B, 20 lines moved whole to archive/casey-03.log; third rotation of one date, driven by the 5000B threshold adopted at 23:40:28Z rather than by an incident . ok . rb: revert 48ed041
+2026-12-31T00:00:00Z . phone:casey . ledger-split . hub-ledger . release . agents/casey.yaml, true close; the 23:43:00Z release was premature by five actions and is recorded as a finding at 23:58:00Z . ok . rb: revert e2852de
+2026-12-31T00:05:00Z . phone:casey . ledger-split . hub-ledger . !move . 2 lines relocated out of 2026-12-30/casey.log into this file, content unchanged; the directory must match the timestamp . ok . rb: revert cf93325
+2026-12-31T00:05:00Z . phone:casey . ledger-split . hub-ledger . audit . boundary defect is mine, not the child's: I authored the 00:00:00Z stamps and chose the 2026-12-30 path in the same brief, so the instruction was self-contradictory. Root cause is the same as 2026-12-16T00:02Z — a declaration time written before the action, then overtaken by the commit date. Rule added to agents/casey.yaml: stamp from the commit response, and if it crosses a UTC day, write to the new day's directory. . finding . rb: n/a

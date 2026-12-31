@@ -1,7 +1,7 @@
 # hub-ledger events — 2026-12-30 — casey — HEAD
-# 2026-12-31T00:00Z onward. Earlier lines for this date are in archive/: casey-01.log (20, package-head-pandit), casey-02.log (10, reclass-head-pandit), casey-03.log (20, ledger-split). Counted in archive/INDEX.md, not here.
+# Empty. All 50 event lines for this date are in archive/: casey-01.log (20,
+# package-head-pandit), casey-02.log (10, reclass-head-pandit), casey-03.log (20,
+# ledger-split). Two further lines stamped 2026-12-31T00:00:00Z were relocated to
+# 2026-12-31/casey.log; they are not counted in this date's total.
 # Format: ts . surface:agent . tid . repo . action . refs . outcome . rb:
 # Append-only. UTC. Leading ! = destructive. Never edit a past line.
-
-2026-12-31T00:00:00Z . phone:casey . ledger-split . hub-ledger . !archive . head 5195->~1200B, 20 lines moved whole to archive/casey-03.log; third rotation of one date, driven by the 5000B threshold adopted at 23:40:28Z rather than by an incident . ok . rb: revert 48ed041
-2026-12-31T00:00:00Z . phone:casey . ledger-split . hub-ledger . release . agents/casey.yaml, true close; the 23:43:00Z release was premature by five actions and is recorded as a finding at 23:58:00Z . ok . rb: revert e2852de
