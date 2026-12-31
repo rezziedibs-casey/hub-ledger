@@ -1,66 +1,49 @@
 # chassis/strata/state.yaml — what is true right now
-# This stratum does not copy the ledger (L1). It points at it and records only
-# facts that are true at this moment and will not be true later.
-# Facts are invalidated with valid_to, never deleted (L6).
+#
+# An index of nodes, not a container for prose (evo:d7-index-not-register).
+# Narrative lives in chassis/decisions/ and chassis/friction.log; a `see:` points
+# at it rather than copying it (L1). Invalidated with valid_to, never deleted (L6).
+# Query "true now" by filtering valid_to: null.
 
 - id: state:name-lag
   kind: risk
-  stratum: state
-  name: Repo still named hub-work
   status: resolved
   confidence: verified
+  name: Repo still named hub-work
   why: intent:purpose
-  detail: >
-    Every reference in hub-registry, hub-conventions and hub-chassis now says
-    hub-ledger. The remote name is still hub-work. GitHub keeps redirects on a
-    rename, so nothing is broken, but stale prose is worse than a broken link.
+  detail: Prose said hub-ledger while the remote name lagged. GitHub keeps redirects, so nothing broke.
   blast_radius: [hub-registry, hub-conventions, hub-chassis]
   valid_from: 2026-12-15
   valid_to: 2026-12-15
   resolved_by: state:name-canonical
   observed_at: 2026-12-15
   stamped_by: phone:casey:t:hub-audit
-  note: >
-    Invalidated, not deleted. This node is the record of a real risk that existed
-    for nine hours and was the reason SEED.md carried a fallback line. Deleting it
-    would erase why that fallback was ever written.
+  see: chassis/decisions/l1-name-implies-purpose.md
   relations:
-    - type: conflictsWith
-      to: state:references-updated
-    - type: supersededBy
-      to: state:name-canonical
+    - {type: conflictsWith, to: state:references-updated}
+    - {type: supersededBy, to: state:name-canonical}
 
 - id: state:name-canonical
   kind: fact
-  stratum: state
-  name: hub-ledger is the canonical remote name
   status: active
   confidence: verified
+  name: hub-ledger is the canonical remote name
   why: intent:purpose
-  detail: >
-    Sire renamed hub-work → hub-ledger on the web UI 2026-12-15. Verified against
-    the API: GET /repos/rezziedibs-casey/hub-ledger returns the tree, and
-    events/ resolves with both date directories present. Redirects kept, so the
-    old address still resolves and nothing written before the rename is broken.
+  detail: Renamed by Sire 2026-12-15, verified against the API. Redirects kept, so pre-rename references resolve.
   valid_from: 2026-12-15
   valid_to: null
   observed_at: 2026-12-15T09:33Z
   stamped_by: phone:casey:t:hub-audit
   relations:
-    - type: realizes
-      to: intent:purpose
+    - {type: realizes, to: intent:purpose}
 
 - id: state:references-updated
   kind: fact
-  stratum: state
-  name: All hub prose says hub-ledger
   status: active
   confidence: verified
+  name: All hub prose says hub-ledger
   why: intent:purpose
-  detail: >
-    Updated in the bootstrap push and swept again in the 09:33Z audit. SEED.md no
-    longer offers hub-work as a fallback — after the rename that line taught every
-    agent on every surface a dead name.
+  detail: Swept in the bootstrap push and again 2026-12-15T09:33Z. SEED.md no longer offers hub-work as a fallback.
   valid_from: 2026-12-15
   valid_to: null
   observed_at: 2026-12-15T09:33Z
@@ -68,14 +51,11 @@
 
 - id: state:registers-live
   kind: capability
-  stratum: state
-  name: Both registers writable
   status: active
   confidence: verified
+  name: Both registers writable
   why: intent:purpose
-  detail: >
-    agents/ existed before this push. events/ exists from it. First live event
-    written 2026-12-15T00:31Z.
+  detail: agents/ predates the restructure, events/ came from it. First live event 2026-12-15T00:31Z.
   valid_from: 2026-12-15
   valid_to: null
   observed_at: 2026-12-15
@@ -83,15 +63,11 @@
 
 - id: state:backfill-flagged
   kind: fact
-  stratum: state
-  name: 2026-12-14 events are reconstructed
   status: active
   confidence: verified
+  name: 2026-12-14 events are reconstructed
   why: intent:constraint-append-only
-  detail: >
-    Five lines in events/2026-12-14/casey.log carry backfill: true. They describe
-    work done before the record register existed. Honest history beats clean
-    history; a reader must be able to tell recorded from reconstructed.
+  detail: Five lines carry backfill: true. They describe work done before the record register existed.
   valid_from: 2026-12-15
   valid_to: null
   observed_at: 2026-12-15T09:33Z
@@ -99,59 +75,120 @@
 
 - id: state:write-truncation
   kind: risk
-  stratum: state
-  name: Whole-file writes can truncate silently
   status: active
   confidence: verified
+  name: Whole-file writes can truncate silently
   why: intent:purpose
   detail: >
-    A write larger than the agent's output budget is cut off mid-content. GitHub
-    commits whatever arrives and returns a success status with a real SHA, so the
-    agent believes the file is complete. Two files were destroyed this way on
-    2026-12-15: skills/chassis/SKILL.md (5900 to 3085 bytes) and this repo's
-    chassis/events.log (to 781 bytes). Both were rebuilt only because they had
-    been read into context minutes earlier.
-  mitigation: read back after every whole-file write; keep writes under ~6KB
+    A write past the agent's output budget is cut mid-content; GitHub commits what
+    arrives and returns success with a real SHA. Two files destroyed 2026-12-15, one
+    of them the register whose job is recording destructions.
+  mitigation: read back after every whole-file write and check the TAIL, not the size
   blast_radius: [hub-chassis, hub-ledger, hub-conventions, hub-registry]
   valid_from: 2026-12-15
   valid_to: null
-  observed_at: 2026-12-15T10:57Z
+  observed_at: 2026-12-30
   stamped_by: phone:casey:t:error-audit
+  see: chassis/decisions/l7-ceiling-is-per-context.md
   relations:
-    - type: realizes
-      to: intent:purpose
+    - {type: realizes, to: intent:purpose}
 
 - id: manifest:write-budget
   kind: constraint
-  stratum: state
-  name: Six KB per write, eight KB per register
   status: active
   confidence: verified
+  name: 3500 B per write, 5000 B per register
   why: state:write-truncation
   detail: >
-    GitHub has no append, so every append to an append-only register is a
-    whole-file rewrite. A register that grows past the safe rewrite size becomes
-    un-writable, and the only escape is a destructive rewrite — the act its own
-    header forbids. Hence a hard budget: never send more than ~6KB in one write,
-    and rotate an append-only file into dated segments at ~8KB. Rotation is
-    !archive, logged, and moves content unchanged.
+    GitHub has no append, so every append is a whole-file rewrite. Two rules, not one
+    number: an append-only register rotates into dated segments at 5000 B, moving
+    content unchanged; a mutated index is governed by the 3500 B write ceiling and is
+    repaired by shortening a field or moving prose out.
   valid_from: 2026-12-15
   valid_to: null
-  observed_at: 2026-12-15T10:57Z
-  stamped_by: phone:casey:t:error-audit
+  observed_at: 2026-12-31
+  stamped_by: phone:casey:strata-budget
+  see: chassis/decisions/d7-index-not-register.md
 
 - id: state:unknown-scout-writes
   kind: unknown
-  stratum: state
-  name: Scouts have never written here
   status: unknown
   confidence: inferred
+  name: Scouts have never written here
   why: intent:purpose
-  detail: >
-    The claim-before-work rule has not been exercised by a scout. Whether a
-    scout with sealed memory and no desktop remembers to append an event is the
-    single assumption this design rests on, and it is untested.
+  detail: Whether a scout with sealed memory and no desktop appends an event is the assumption this design rests on, untested.
   valid_from: 2026-12-15
   valid_to: null
   observed_at: 2026-12-15
   stamped_by: phone:casey:t:hub-restructure
+
+- id: state:uncounted-days
+  kind: finding
+  status: active
+  confidence: verified
+  name: Two event registers were counted by no projection
+  why: intent:purpose
+  detail: >
+    2026-12-17 and 2026-12-21 existed on disk and were absent from every RECENT.md
+    source list, because each regeneration carried the previous copy's list instead of
+    listing events/. 133 lines on disk where a summary said 70.
+  valid_from: 2026-12-30
+  valid_to: null
+  observed_at: 2026-12-31
+  stamped_by: phone:casey:strata-budget
+  see: chassis/decisions/l6-enumerate-from-listing.md
+
+- id: state:strata-over-budget
+  kind: risk
+  status: resolved
+  confidence: verified
+  name: A stratum that outgrew a safe rewrite had no repair path
+  why: intent:purpose
+  detail: >
+    chassis/strata/evolution.yaml reached 9668 B with decision prose inline. Not an
+    append-only register, so rotation did not apply, and a 9.7 KB rewrite is the
+    destructive act the budget rule exists to prevent.
+  blast_radius: [hub-ledger, hub-chassis]
+  valid_from: 2026-12-30
+  valid_to: 2026-12-31
+  resolved_by: state:strata-is-index
+  observed_at: 2026-12-31
+  stamped_by: phone:casey:strata-budget
+  relations:
+    - {type: supersededBy, to: state:strata-is-index}
+
+- id: state:strata-is-index
+  kind: fact
+  status: active
+  confidence: verified
+  name: A stratum file is an index of nodes, not a container for prose
+  why: intent:purpose
+  detail: >
+    Governs every stratum in the account. Narrative belongs in chassis/decisions/, one
+    file per node, written once and never rewritten. Near the write ceiling the fix is
+    a shorter name or a moved-out paragraph, never a bigger write.
+  valid_from: 2026-12-31
+  valid_to: null
+  observed_at: 2026-12-31
+  stamped_by: phone:casey:strata-budget
+  see: chassis/decisions/d7-index-not-register.md
+  relations:
+    - {type: realizes, to: intent:purpose}
+
+- id: state:phantom-nodes
+  kind: finding
+  status: active
+  confidence: verified
+  name: Event lines declared nodes that were never written
+  why: intent:constraint-append-only
+  detail: >
+    chassis/events.log 2026-12-30T23:42Z and 23:53Z each record a node create; neither
+    node existed in any stratum file when checked on 2026-12-31. The PHANTOM reconcile
+    check was written for this and had never fired, because nothing had run it. Closed
+    by writing the nodes, not by editing the log.
+  valid_from: 2026-12-31
+  valid_to: null
+  observed_at: 2026-12-31
+  stamped_by: phone:casey:strata-budget
+  relations:
+    - {type: invalidates, to: state:uncounted-days}
