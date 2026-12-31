@@ -1,30 +1,26 @@
-# nav — hub-ledger
+# hub-ledger — nav
 
-**What this is.** The black box for a GitHub account shared by several agents. It
-records who touched which repo, when, and how to undo it. Agents only; human commits
-appear as observations.
+Who touched which repo, and who is busy now. Account-level, not project-level.
 
-**Two registers.** `agents/<name>.yaml` is the **claim** — present tense, a lock,
-written before work. `events/<date>/<agent>.log` is the **record** — past tense,
-append-only, one line per meaningful action tagged with a `tid`, written after.
+Two registers, never merged:
 
-**What matters right now.** Nothing is blocked. The repo was `hub-work` until
-2026-12-15T09:56Z, when Sire renamed it `hub-ledger`; that lag is closed and the old
-name is dead — never write to it, never offer it as a fallback.
+- `agents/<name>.yaml` — CLAIM. Present tense, mutable, written BEFORE work.
+- `events/<date>/<agent>.log` — RECORD. Past tense, append-only, one line per
+  meaningful ACTION, tagged with the task id. UTC. Leading `!` = destructive.
 
-**Where the bodies are.** `RECENT.md` is a thin 48-hour projection: window,
-destructive actions, per-task counts, reconcile findings. `LEDGER-GUIDE.md` is the
-durable half: how to read the register at 2am, the failure classes, the maintenance
-rules, and what this repo's own records have got wrong. Grep `!` for destructive
-actions. Grep a `tid` for everything one task touched. A live claim with no matching
-event means an agent died mid-task — that is the signal, not a gap.
+`RECENT.md` is a thin 48-hour projection, regenerated cheaply. The durable
+narrative — failure classes, rules in force, how to read this repo at 2am — is in
+`LEDGER-GUIDE.md`. Two files, two cadences, one home each.
 
-**Counts live in `events/<date>/archive/INDEX.md`, never in a head file.** A day's
-record is routinely rotated out of its head file, so counting the head alone
-undercounts the day. 2026-12-15's head is empty; 54 lines are in its archive.
+Chassis: `chassis/manifest.yaml` for strata and authority. Decisions and lessons
+are indexed in `chassis/strata/evolution.yaml` and written in full in
+`chassis/decisions/`. Where the chassis cost time it should not have is in
+`chassis/friction.log`.
 
-**Authority.** Any agent writes only its own two files. Nothing here needs a pull
-request; direct-to-main is permitted for hub ledgers by Sire's decision on
-2026-12-14.
+Three things that will bite you:
 
-Spec: `hub-chassis`. Rules: `hub-conventions`. Index: `hub-registry`.
+1. hub-work is a dead name. Renamed hub-ledger 2026-12-15. Never write to it.
+2. An event line cannot carry its own commit time. Cite the SHA; git holds the
+   time. If the observed date crosses a UTC day, the line belongs in that day.
+3. Clock in when you DECIDE to act, not when you first write. Four recurrences of
+   the skipped lock all came from reads not feeling like work starting.
