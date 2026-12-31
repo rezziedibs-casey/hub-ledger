@@ -29,7 +29,7 @@ previous copy of RECENT.md. A carried-over source list is a statement about stat
 produced without checking state, which is the one error class this register exists
 to catch.
 
-Verified inventory as of 2026-12-30, six date directories, and 2026-12-30 is now rotated into two archive segments:
+Verified inventory as of 2026-12-31T00:20Z, seven date directories, and 2026-12-30 is rotated into three archive segments:
 
 | dir | event lines | in a 48h window on 12-30? |
 |---|---|---|
