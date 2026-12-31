@@ -79,8 +79,7 @@ state.**
 Read back after every whole-file write · rotate append-only registers at ~6–8KB ·
 PHANTOM check · write the file then write the line · never describe a fix you have
 not applied · read a copy before deleting it · grep the strata for a rule before
-writing the rule · a claim timestamp is a declaration, the commit date is the only
-observation · when a rewrite shrinks a file, list what left and name where each
+writing the rule · a claim timestamp is a declaration; the commit SHA is the ordering key and git's date is the observation · when a rewrite shrinks a file, list what left and name where each
 piece went · enumerate from a listing, never from the last projection.
 
 **The 6KB budget is not the binding constraint.** It was set assuming the ceiling
@@ -93,13 +92,18 @@ lands truncated, and only the tail distinguishes them.
 **An event line cannot carry its own commit time, so stop trying.** A file must be
 written before the push returns, therefore every timestamp on a line describing the
 action that writes it is a declaration. The rule is not "stamp from the commit
-response", which is impossible for the current action; it is: **a timestamp may be
-observed only for an action already committed.** To record one, read the commit object
-with get_commit and cite its SHA, as the `corrects:` line at 2026-12-31T00:05:51Z does
-for 7c1e8af. For the action in flight, write the declaration, name the SHA placeholder
-as `pending`, and let the next turn's `corrects:` line settle it. Ordering and truth
-come from the SHA, never from the field. Fifth instance of this class, and the first
-where the correction commit itself carried the defect it was written to fix.
+response", which is impossible for the current action; it is: **the SHA is the ordering
+key, git holds the true time, and a declared stamp is acceptable.** Cite the commit SHA
+on the line. Read the commit object with get_commit and use its date only when the
+action being described is already committed, as the line at 2026-12-31T00:05:51Z does
+for 7c1e8af. Write a `corrects:` line ONLY when the error is material: the declared time
+crossed a UTC day, or it misdescribes what happened. A minute of drift is not an error to
+be corrected, because correcting it spawns a line with its own declared minute, and that
+regress has no last term. Three corrects lines were written on 2026-12-31 before this was
+recognised; each was 1 to 2 minutes early, and the third one's reason for existing was
+the second one's lateness. Ordering and truth come from the SHA, never from the field.
+Fifth instance of this class, and the first where the correction commit itself carried
+the defect it was written to fix.
 
 **Destructive writes to the register are always logged; a routine refresh is
 not.** The manifest excludes "RECENT.md regeneration commits" so the summary
