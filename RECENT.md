@@ -6,8 +6,8 @@
 > Durable narrative — failure classes, maintenance rules, history of errors —
 > lives in **`LEDGER-GUIDE.md`**. It is not duplicated here (L1).
 
-Generated: 2026-12-31T00:07Z · by phone:casey
-**Watermark: covers events through 2026-12-31T00:06:30Z.**
+Generated: 2026-12-31T00:11Z · by phone:casey
+**Watermark: covers events through 2026-12-31T00:11:00Z.**
 
 Window opens 2026-12-28T23:00Z (48h before 2026-12-30T19:00 America/New_York).
 Sources counted line by line from a listing of `events/` taken in this turn, never

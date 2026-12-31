@@ -42,8 +42,8 @@ notes: >
     push_files in one commit, or read back and diff the byte count; a truncated
     reference file reads as complete and is wrong.
   - Write ceiling and read-back discipline: see LEDGER-GUIDE.md, Fixes in force.
-  - Stamp from the commit response, not the clock. If the observed commit date crosses a UTC
-    day, the line belongs in the new day's directory; the directory is the claim, not the file
-    that happened to be open. Four instances of evo:l3 now, one caught only by a child context.
+  - An event line cannot carry its own commit time; see LEDGER-GUIDE.md, "An event line cannot
+    carry its own commit time". Cite the SHA and read the commit object for an observed time.
+    If that observed date crosses a UTC day, the line belongs in the new day's directory.
   - A task is finished when the last action has landed, not when the plan ends. ledger-split
     released three times (23:43Z, 00:00Z, 00:06Z) before it was truly done.

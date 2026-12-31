@@ -88,6 +88,17 @@ file from this surface, and verify the **tail** of the file, not just its size: 
 write that lands complete at the wrong length is a different failure from one that
 lands truncated, and only the tail distinguishes them.
 
+**An event line cannot carry its own commit time, so stop trying.** A file must be
+written before the push returns, therefore every timestamp on a line describing the
+action that writes it is a declaration. The rule is not "stamp from the commit
+response", which is impossible for the current action; it is: **a timestamp may be
+observed only for an action already committed.** To record one, read the commit object
+with get_commit and cite its SHA, as the `corrects:` line at 2026-12-31T00:05:51Z does
+for 7c1e8af. For the action in flight, write the declaration, name the SHA placeholder
+as `pending`, and let the next turn's `corrects:` line settle it. Ordering and truth
+come from the SHA, never from the field. Fifth instance of this class, and the first
+where the correction commit itself carried the defect it was written to fix.
+
 **Destructive writes to the register are always logged; a routine refresh is
 not.** The manifest excludes "RECENT.md regeneration commits" so the summary
 cannot chase its own tail. On 2026-12-30 the split pass logged its own
