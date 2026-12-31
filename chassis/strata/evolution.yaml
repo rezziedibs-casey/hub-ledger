@@ -1,22 +1,19 @@
 # chassis/strata/evolution.yaml — index of decisions and lessons
 #
-# This file is the GRAPH, not the record. It holds what a query needs: id, kind,
-# status, date, the one-line decision, and where the full record lives. The
-# narrative (context, decision, consequences) is in chassis/decisions/<record>.md,
-# which is SPEC 11.2 and 6.3: a stratum file is reference, explanation is a
-# decision record.
+# The GRAPH, not the record: id, kind, status, date, name, why, record path.
+# Narrative lives in chassis/decisions/<record>.md (SPEC 11.2, 6.3).
 #
-# Why it was split, 2026-12-31: this file reached 9668 B with the prose inline.
-# A stratum over the write ceiling has no non-destructive repair path, because
-# GitHub has no append and a 9.7 KB rewrite is exactly the act the rotation rule
-# exists to prevent. Prose moves to a file that is cheap to write once and never
-# rewritten; the index stays small because a node line is short by construction.
-# See evo:d6-two-cadences and evo:l5-rotate-dont-rewrite.
+# No restating fields. A one_line summary duplicates the record (L1) and grows
+# this file past its own write budget, which defeats the split. `name` is the
+# summary; if it is not, the record title is wrong.
 #
-# To read a decision: take `record` below, prefix chassis/decisions/.
-# To add one: write the record file first, then append the index line. Never the
-# reverse, or the index points at a phantom (reconcile check PHANTOM).
-# Facts are invalidated with valid_to, never deleted (L6).
+# To read: prefix `record` with chassis/decisions/. To add: write the record file
+# FIRST, then append the index line, never the reverse (reconcile PHANTOM).
+# Superseded nodes stay with status and superseded_by (L6).
+#
+# Budget: mutated in place, so governed by max_bytes_per_write (3500), not by
+# rotate_append_only_at. Append-only in form only. Near budget, the fix is a
+# shorter `name`, never a bigger write. See evo:d7-index-not-register.
 
 - id: evo:d1-two-registers
   kind: decision
@@ -24,7 +21,6 @@
   date: 2026-12-14
   decided_by: sire
   name: claim and record are separate files
-  one_line: agents/ holds mutable present-tense claims, events/ holds append-only records.
   why: intent:purpose
   record: d1-two-registers.md
 
@@ -34,7 +30,6 @@
   date: 2026-12-14
   decided_by: sire
   name: granularity is the task
-  one_line: One event line per task. Wrong unit, sound reasoning.
   why: intent:non-goal-paperwork
   superseded_by: evo:d5-per-action
   superseded_at: 2026-12-15
@@ -46,7 +41,6 @@
   date: 2026-12-14
   decided_by: sire
   name: humans do not clock in
-  one_line: Agents only; human commits are recorded as observations.
   why: intent:constraint-agents-only
   record: d3-agents-only.md
 
@@ -56,7 +50,6 @@
   date: 2026-12-14
   decided_by: sire
   name: direct-to-main permitted on hub ledgers
-  one_line: main is protected on project repos, not on a roster of who is busy.
   why: intent:purpose
   record: d4-direct-main.md
 
@@ -67,7 +60,6 @@
   decided_by: phone:casey:t:error-audit
   ratified_by: sire
   name: granularity is the meaningful action, grouped by tid
-  one_line: One line per action, tid makes it per-task for reporting.
   why: intent:purpose
   supersedes: evo:d2-per-task
   record: d5-per-action.md
@@ -78,19 +70,29 @@
   date: 2026-12-30
   decided_by: phone:casey:ledger-split
   ratified_by: sire
-  name: a derived file is sized by its regeneration cost, not its content
-  one_line: Make regeneration cheap rather than running it harder.
+  name: a derived file is sized by its regeneration cost
   why: intent:purpose
   relations:
     - {type: realizes, to: evo:l5-rotate-dont-rewrite}
   record: d6-two-cadences.md
+
+- id: evo:d7-index-not-register
+  kind: decision
+  status: active
+  date: 2026-12-31
+  decided_by: phone:casey:strata-budget
+  name: a stratum index is not an append-only register
+  why: intent:purpose
+  relations:
+    - {type: realizes, to: evo:d6-two-cadences}
+    - {type: refines, to: manifest:write-budget}
+  record: d7-index-not-register.md
 
 - id: evo:l1-name-implies-purpose
   kind: lesson
   status: active
   date: 2026-12-14
   name: a repo named for a verb will be used like one
-  one_line: Naming is schema; an uncorrected name outlives what it described.
   record: l1-name-implies-purpose.md
 
 - id: evo:l2-absence-is-signal
@@ -99,7 +101,6 @@
   confidence: inferred
   date: 2026-12-14
   name: the gap between registers is the alarm
-  one_line: Value is in the join. Untested at scale, and still marked so.
   why: intent:purpose
   record: l2-absence-is-signal.md
 
@@ -107,8 +108,7 @@
   kind: lesson
   status: active
   date: 2026-12-15
-  name: a timestamp written before its action is a declaration, not an observation
-  one_line: The SHA is the ordering key; git holds the time, the draft does not.
+  name: a stamp written before its action is a declaration
   why: intent:constraint-append-only
   relations:
     - {type: realizes, to: intent:constraint-append-only}
@@ -118,8 +118,7 @@
   kind: lesson
   status: active
   date: 2026-12-15
-  name: a superseded rule left in prose is the same bug as a dead repo name
-  one_line: Grep the strata for a rule before writing the rule.
+  name: a superseded rule left in prose is a dead name
   why: intent:purpose
   record: l4-stale-rule-is-dead-name.md
 
@@ -128,7 +127,6 @@
   status: active
   date: 2026-12-15
   name: fix a count at the schema, not by rewriting history
-  one_line: A stale derived value in an immutable record is a schema bug.
   why: intent:constraint-append-only
   record: l5-rotate-dont-rewrite.md
 
@@ -137,7 +135,6 @@
   status: active
   date: 2026-12-30
   name: correct arithmetic over an unverified input list is still wrong
-  one_line: Enumerate from a listing taken in the same turn.
   why: intent:purpose
   record: l6-enumerate-from-listing.md
 
@@ -145,8 +142,7 @@
   kind: lesson
   status: active
   date: 2026-12-30
-  name: the write ceiling belongs to the context, not to the API
-  one_line: Verify the tail after the write; a byte budget treats the symptom.
+  name: the write ceiling belongs to the context, not the API
   why: intent:constraint-append-only
   relations:
     - {type: refines, to: manifest:write-budget}
