@@ -1,0 +1,26 @@
+# hub-ledger events — 2026-12-30 — casey — SEGMENT 03
+# Range: 2026-12-30T23:35:09Z .. 23:58:00Z · task ledger-split · 20 lines
+# Content unchanged from the head file at blob 48ed041, moved whole on rotation 2026-12-31T00:00Z.
+# Format: ts . surface:agent . tid . repo . action . refs . outcome . rb:
+# Append-only. UTC. Leading ! = destructive. Never edit a past line.
+
+2026-12-30T23:37:00Z . phone:casey . ledger-split . hub-ledger . claim . agents/casey.yaml@ab21253 . ok . rb: revert to prior
+2026-12-30T23:35:09Z . phone:casey . ledger-split . hub-ledger . create . LEDGER-GUIDE.md 5565B@08ff582 durable narrative moved out of RECENT.md . ok . rb: delete-file
+2026-12-30T23:35:35Z . phone:casey . ledger-split . hub-ledger . !overwrite . RECENT.md a5b0638->49fc479 3010B, watermark 12-16->12-30T23:18Z, sources re-enumerated from a listing . ok . rb: revert a5b0638
+2026-12-30T23:37:02Z . phone:casey . ledger-split . hub-ledger . !archive . events/2026-12-30/casey-01.log, 20 lines moved whole from head blob d25358f@b123971 . ok . rb: delete-file
+2026-12-30T23:38:23Z . phone:casey . ledger-split . hub-ledger . !archive . events/2026-12-30/casey-02.log, 10 lines moved whole@0461ca0 . ok . rb: delete-file
+2026-12-30T23:40:28Z . phone:casey . ledger-split . hub-ledger . update . chassis/manifest.yaml@848ba29 write_budget 6000->3500, rotate 8000->5000, measured block added, run via subagent because the file is over my own ceiling . ok . rb: revert c184e48
+2026-12-30T23:41:08Z . phone:casey . ledger-split . hub-ledger . create . events/2026-12-30/archive/INDEX.md 747B@59c8b6f authoritative count for the date . ok . rb: delete-file
+2026-12-30T23:41:28Z . phone:casey . ledger-split . hub-ledger . !overwrite . events/README.md 478ecd1->99dd7bf 3294B, separator drift + measured rotation size@820dd04 . ok . rb: revert 478ecd1
+2026-12-30T23:42:00Z . phone:casey . ledger-split . hub-ledger . audit . LOCK SKIPPED, recorded not hidden: LEDGER-GUIDE.md (23:35:09Z) and RECENT.md (23:35:35Z) were written before the claim landed at 23:37:00Z, so the hub carried two events with no claim for ~2 minutes. Third recurrence of this shape (12-15 00:43Z, 12-30 23:04Z, now). Cause is stable: reading and deciding does not feel like work starting, so there is no obvious moment to clock in. The rule already exists in 2026-12-17: clock in when you decide to act, not when you first write. . finding . rb: n/a
+2026-12-30T23:42:30Z . phone:casey . ledger-split . hub-ledger . audit . 12-17 and 12-21 registers found uncounted by every prior projection; 12-17 uses . and minute precision, so a grep from the 12-30 header misses it entirely . finding . rb: n/a
+2026-12-30T23:43:00Z . phone:casey . ledger-split . hub-ledger . verify-readback . LEDGER-GUIDE 5565 tail ok, RECENT 3010 tail ok, manifest 3956 tail ok, casey-01 3718, casey-02 2431, INDEX 747, README 3294 . ok . rb: n/a
+2026-12-30T23:43:00Z . phone:casey . ledger-split . hub-ledger . release . agents/casey.yaml@bd798dc, state idle, holds empty, notes slimmed 4044->2677 . ok . rb: revert 1595705
+2026-12-30T23:44:25Z . phone:casey . ledger-split . hub-ledger . update . LEDGER-GUIDE.md ba2507a->2978b8b 6335B@ffaf0e4 inventory corrected after rotation, then 132->133@256dd11, destructive-vs-routine logging rule added . ok . rb: revert ba2507a
+2026-12-30T23:46:48Z . phone:casey . ledger-split . hub-ledger . !overwrite . chassis/nav.md b3ea4d7->91aaf1a 1651B@769dbf9, carried two dead rules: repo named hub-work (resolved 12-15) and one line per task (superseded by D5 12-15) . ok . rb: revert b3ea4d7
+2026-12-30T23:47:47Z . phone:casey . ledger-split . hub-ledger . chassis-write . strata/evolution.yaml 1a0dc71->8960cce 9668B@891fa2f, evo:d6-two-cadences, evo:l6-enumerate-from-listing, evo:l7-ceiling-is-per-context . ok . rb: revert 1a0dc71
+2026-12-30T23:47:42Z . phone:casey . ledger-split . hub-ledger . chassis-write . chassis/events.log 424bb9d->37d38f3 8332B@62106a5, 6 node lines . ok . rb: revert 424bb9d
+2026-12-30T23:53:43Z . phone:casey . ledger-split . hub-ledger . !archive . chassis/events.log 8332->2309B@c25d429, 25 lines 2026-12-15..16 moved whole to archive/events-01.log@e9ac0b3 6390B, verified byte-identical; first write of that segment truncated at 6265B@e6ce865 and was repaired, not amended . ok . rb: revert 37d38f3
+2026-12-30T23:57:08Z . phone:casey . ledger-split . hub-ledger . update . events/2026-12-30/archive/INDEX.md 747->877@14ed1e6, date total stated 47 . ok . rb: revert 2c234e7
+2026-12-30T23:57:10Z . phone:casey . ledger-split . hub-ledger . chassis-write . chassis/events.log 2309->3546@9ff41ca, evo:l7 refined by evidence, state:strata-over-budget created . ok . rb: revert c25fd01
+2026-12-30T23:58:00Z . phone:casey . ledger-split . hub-ledger . audit . release was premature: claim closed at 23:43:00Z@bd798dc, then five actions landed through 23:57:10Z. Inverse of the pre-written-record bug, same root cause: the release was written when the plan finished rather than when the work did. RECENT.md regeneration@3d713b8 emits no line, per manifest exclusions. INDEX re-synced to head 20 and date total 50 in this same commit . finding . rb: n/a
