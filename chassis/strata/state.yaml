@@ -1,9 +1,10 @@
 # chassis/strata/state.yaml — what is true right now
 #
 # An index of nodes, not a container for prose (evo:d7-index-not-register).
-# Narrative lives in chassis/decisions/ and chassis/friction.log; `see:` points at
-# it rather than copying it (L1). Invalidated with valid_to, never deleted (L6).
-# Query "true now" by filtering valid_to: null.
+# A node carries id, kind, status, dates, name, why, pointers. Narrative lives in
+# chassis/decisions/ and chassis/friction.log; `see:` points at it, never copies it
+# (L1). Where no record file exists, `detail:` holds one clause of fact.
+# Invalidated with valid_to, never deleted (L6). "True now" = valid_to: null.
 
 - id: state:name-lag
   kind: risk
@@ -11,7 +12,6 @@
   confidence: verified
   name: Repo still named hub-work
   why: intent:purpose
-  detail: Prose said hub-ledger while the remote name lagged nine hours. Redirects kept.
   blast_radius: [hub-registry, hub-conventions, hub-chassis]
   valid_from: 2026-12-15
   valid_to: 2026-12-15
@@ -29,7 +29,6 @@
   confidence: verified
   name: hub-ledger is the canonical remote name
   why: intent:purpose
-  detail: Renamed by Sire 2026-12-15, verified against the API.
   valid_from: 2026-12-15
   valid_to: null
   observed_at: 2026-12-15T09:33Z
@@ -42,7 +41,6 @@
   confidence: verified
   name: All hub prose says hub-ledger
   why: intent:purpose
-  detail: SEED.md no longer offers hub-work as a fallback.
   valid_from: 2026-12-15
   valid_to: null
   observed_at: 2026-12-15T09:33Z
@@ -54,7 +52,6 @@
   confidence: verified
   name: Both registers writable
   why: intent:purpose
-  detail: agents/ predates the restructure, events/ came from it.
   valid_from: 2026-12-15
   valid_to: null
   observed_at: 2026-12-15
@@ -78,7 +75,6 @@
   confidence: verified
   name: Whole-file writes can truncate silently
   why: intent:purpose
-  detail: GitHub commits a cut file and returns success with a real SHA. Two files lost 2026-12-15.
   mitigation: read back after every whole-file write and check the TAIL, not the size
   blast_radius: [hub-chassis, hub-ledger, hub-conventions, hub-registry]
   valid_from: 2026-12-15
@@ -147,7 +143,7 @@
   confidence: verified
   name: A stratum file is an index of nodes, not a container for prose
   why: intent:purpose
-  detail: Narrative belongs in chassis/decisions/, one file per node, written once. Near the ceiling the fix is a shorter name or a moved-out paragraph, never a bigger write.
+  detail: Near the ceiling the fix is a shorter name or a moved-out paragraph, never a bigger write.
   valid_from: 2026-12-31
   valid_to: null
   observed_at: 2026-12-31
