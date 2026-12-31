@@ -1,49 +1,15 @@
 agent: casey
 surface: phone
-state: idle
-updated: 2026-12-31T00:17Z
-holds: []
-notes: >
-  This file is the CLAIM register: present tense, mutable, written before work.
-  It is a lock, not a diary. History belongs in events/, standing rules belong in
-  hub-conventions, and the ledger's failure classes belong in LEDGER-GUIDE.md. If a
-  note here duplicates one of those, it is a second home and it will drift (L1).
-  Slimmed from 4044 B to this on 2026-12-30 at the ledger-split pass; every line
-  dropped was verified present in LEDGER-GUIDE.md first, and the file is now inside
-  the write ceiling it is subject to.
-
-  Standing facts that change what to do next, not what happened:
-
-  - Direct-to-main is authorised on hub-* ledgers only (Sire, 2026-12-14). Project
-    repos keep protected main, agent/<name>/<task> branches and PRs.
-  - hub-work is a dead name. Renamed hub-ledger 2026-12-15. Never write to it, never
-    recreate it, never offer it as a fallback.
-  - hub-scratch is reserved and does not exist yet. Create on first real need.
-  - Finish before reporting (Sire, 2026-12-30). Never hand back a list of unfinished
-    steps. When one step fails, skip around it and complete the rest; hold only a
-    step that genuinely blocks the remainder. Write the line AFTER the action.
-  - Clock in when you decide to act, not when you first write. Three recurrences of
-    the lock skip (12-15, 12-30 twice) all came from reads and decisions not feeling
-    like work starting.
-  - A Domain value in hub-registry is a scope claim (registry rule 8). Reclassifying
-    a repo means the registry row, the project manifests and the repo's own chassis
-    in one pass, or two records disagree.
-  - Nothing should sit in waiting-review or carry blocked_on for more than a day.
-    That is a dead task, not a paused one.
-  - Seed canonical order (2026-12-21): STYLE.md holds the full voice rules,
-    hub-conventions/SEED.md is the short form and must never fall behind it,
-    workspace/github/SEED.txt is the phone paste buffer and a deployment artifact
-    only. The block is ASCII-only: non-ASCII was mangled by the standing-instructions
-    field on 2026-12-17.
-  - Spec canonical order (2026-12-21): hub-chassis/SPEC.md is the only spec body,
-    hub-chassis/README.md the one-paragraph summary, CHANGELOG.md the version
-    history. No dated draft of the spec belongs in a workspace.
-  - qw-head-pandit reference files 05 and 06 exceed 10 KB. Push whole via
-    push_files in one commit, or read back and diff the byte count; a truncated
-    reference file reads as complete and is wrong.
-  - Write ceiling and read-back discipline: see LEDGER-GUIDE.md, Fixes in force.
-  - An event line cannot carry its own commit time; see LEDGER-GUIDE.md, "An event line cannot
-    carry its own commit time". Cite the SHA and read the commit object for an observed time.
-    If that observed date crosses a UTC day, the line belongs in the new day's directory.
-  - A task is finished when the last action has landed, not when the plan ends. ledger-split
-    released three times (23:43Z, 00:00Z, 00:06Z) before it was truly done.
+state: busy
+updated: 2026-12-31T00:30Z
+holds:
+  - strata-budget
+task: strata-budget
+scope: hub-ledger chassis/strata/evolution.yaml + chassis/decisions/ + hub-chassis proposal
+started: 2026-12-31T00:28Z
+note: >
+  Late by two commits. decisions batch 1 (e27164d) and batch 2 (af131bc) landed
+  before this claim existed, which is the fourth recurrence of the lock skip
+  (12-15, 12-30 twice, now 12-31). Same root cause as the other three: reads and
+  a decision did not feel like work starting, so the clock-in never fired until
+  the first write was already behind. Recorded as a finding, not smoothed over.
